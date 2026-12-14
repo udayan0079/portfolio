@@ -6,16 +6,15 @@ interface ProjectMockupProps {
 }
 
 /**
- * Clean monochrome UI frame preview with subtle live & scroll-triggered motion
- * representing each project's real interface without loud rainbow colors.
+ * Animated UI preview cards with continuous subtle live motion inside each project showcase.
  */
 export function ProjectMockup({ type }: ProjectMockupProps) {
   if (type === 'smartvote') {
     return (
-      <div className="flex h-full w-full flex-col justify-between rounded-xl border border-white/10 bg-[#0b0c10] p-4 font-mono text-xs">
+      <div className="flex h-full w-full flex-col justify-between rounded-xl border border-white/10 bg-[#080b12] p-4 font-mono text-xs">
         <div className="flex items-center justify-between border-b border-white/[0.08] pb-2.5">
           <div>
-            <span className="text-[10px] uppercase tracking-widest text-zinc-500">
+            <span className="text-[10px] uppercase tracking-widest text-sky-400/80">
               ORG: DHAKA-CORP
             </span>
             <p className="flex items-center gap-2 text-sm font-bold text-zinc-100">
@@ -26,37 +25,40 @@ export function ProjectMockup({ type }: ProjectMockupProps) {
               </span>
             </p>
           </div>
-          <span className="rounded-full border border-white/15 bg-white/[0.05] px-2.5 py-0.5 text-[10px] text-zinc-300">
+          <span className="rounded-full border border-sky-400/25 bg-sky-400/10 px-2.5 py-0.5 text-[10px] text-sky-300">
             02h : 14m left
           </span>
         </div>
 
-        <div className="my-3 space-y-2">
+        <div className="my-3 space-y-2.5">
           {[
-            { name: 'Candidate A · EMP-104', share: '58%' },
-            { name: 'Candidate B · EMP-119', share: '42%' },
+            { name: 'Candidate A · EMP-104', base: '58%', alt: '62%' },
+            { name: 'Candidate B · EMP-119', base: '42%', alt: '38%' },
           ].map((c, idx) => (
-            <div key={c.name} className="rounded-lg border border-white/[0.07] bg-zinc-900/70 p-2.5">
+            <div key={c.name} className="rounded-lg border border-white/[0.07] bg-[#101521] p-2.5">
               <div className="mb-1.5 flex justify-between text-[11px] text-zinc-200">
                 <span>{c.name}</span>
-                <span className="text-zinc-400">{c.share}</span>
+                <span className="text-sky-300">{c.base}</span>
               </div>
               <div className="h-1.5 w-full overflow-hidden rounded-full bg-zinc-800">
                 <motion.div
-                  initial={{ width: 0 }}
-                  whileInView={{ width: c.share }}
-                  viewport={{ once: true, amount: 0.4 }}
-                  transition={{ duration: 0.85, delay: 0.15 + idx * 0.12, ease: [0.22, 1, 0.36, 1] }}
-                  className="h-full rounded-full bg-zinc-300"
+                  animate={{ width: [c.base, c.alt, c.base] }}
+                  transition={{ duration: 4.5, delay: idx * 0.4, repeat: Infinity, ease: 'easeInOut' }}
+                  className="h-full rounded-full bg-gradient-to-r from-sky-500 to-sky-300"
                 />
               </div>
             </div>
           ))}
         </div>
 
-        <div className="flex items-center justify-between rounded-lg border border-white/[0.07] bg-zinc-950 px-3 py-2 text-[10px] text-zinc-400">
+        <div className="relative flex items-center justify-between overflow-hidden rounded-lg border border-white/[0.07] bg-[#06080d] px-3 py-2 text-[10px] text-zinc-400">
+          <motion.div
+            animate={{ x: ['-100%', '220%'] }}
+            transition={{ duration: 3.5, repeat: Infinity, repeatDelay: 1.5, ease: 'easeInOut' }}
+            className="pointer-events-none absolute inset-y-0 w-1/3 bg-gradient-to-r from-transparent via-sky-400/10 to-transparent"
+          />
           <span>Receipt: VOTE-E75BFA1B3E7C</span>
-          <span className="text-zinc-200">Verified ✓</span>
+          <span className="text-emerald-400">Verified ✓</span>
         </div>
       </div>
     );
@@ -64,10 +66,10 @@ export function ProjectMockup({ type }: ProjectMockupProps) {
 
   if (type === 'craftybay') {
     return (
-      <div className="flex h-full w-full flex-col justify-between rounded-xl border border-white/10 bg-[#0b0c10] p-4 font-mono text-xs">
+      <div className="flex h-full w-full flex-col justify-between rounded-xl border border-white/10 bg-[#080b12] p-4 font-mono text-xs">
         <div className="flex items-center justify-between border-b border-white/[0.08] pb-2.5">
           <span className="text-sm font-bold text-zinc-100">CraftyBay</span>
-          <span className="rounded-md border border-white/10 bg-zinc-900 px-2 py-0.5 text-[10px] text-zinc-300">
+          <span className="rounded-md border border-sky-400/25 bg-sky-400/10 px-2 py-0.5 text-[10px] text-sky-300">
             Cart (3) · OTP Auth
           </span>
         </div>
@@ -79,35 +81,35 @@ export function ProjectMockup({ type }: ProjectMockupProps) {
           ].map((item, idx) => (
             <motion.div
               key={item.name}
-              animate={{ y: [0, idx === 0 ? -3 : -2, 0] }}
+              animate={{ y: [0, idx === 0 ? -4 : -2.5, 0] }}
               transition={{
-                duration: 3.4,
-                delay: idx * 0.45,
+                duration: 3.2,
+                delay: idx * 0.5,
                 repeat: Infinity,
                 ease: 'easeInOut',
               }}
-              className="flex flex-col justify-between rounded-lg border border-white/[0.07] bg-zinc-900/70 p-3 transition-colors group-hover:border-white/20"
+              className="flex flex-col justify-between rounded-lg border border-white/[0.07] bg-[#101521] p-3"
             >
-              <div className="relative mb-2.5 h-12 overflow-hidden rounded-md border border-white/[0.06] bg-zinc-950/90">
+              <div className="relative mb-2.5 h-12 overflow-hidden rounded-md border border-white/[0.06] bg-[#070a10]">
                 <motion.div
-                  animate={{ x: ['-100%', '200%'] }}
-                  transition={{ duration: 3.2, repeat: Infinity, repeatDelay: 1.5, ease: 'easeInOut' }}
-                  className="absolute inset-y-0 w-1/2 bg-gradient-to-r from-transparent via-white/[0.07] to-transparent"
+                  animate={{ x: ['-100%', '220%'] }}
+                  transition={{ duration: 2.8, delay: idx * 0.6, repeat: Infinity, repeatDelay: 1.2, ease: 'easeInOut' }}
+                  className="absolute inset-y-0 w-1/2 bg-gradient-to-r from-transparent via-sky-400/15 to-transparent"
                 />
               </div>
               <p className="text-[11px] font-semibold text-zinc-100">{item.name}</p>
               <div className="mt-1 flex items-center justify-between text-[10px] text-zinc-400">
-                <span>{item.price}</span>
-                <span className="text-zinc-300">{item.tag}</span>
+                <span className="text-sky-300">{item.price}</span>
+                <span>{item.tag}</span>
               </div>
             </motion.div>
           ))}
         </div>
 
-        <div className="flex items-center justify-between rounded-lg border border-white/[0.07] bg-zinc-950 px-3 py-2 text-[10px] text-zinc-400">
+        <div className="flex items-center justify-between rounded-lg border border-white/[0.07] bg-[#06080d] px-3 py-2 text-[10px] text-zinc-400">
           <span>NetworkCaller · JWT Sync</span>
-          <span className="inline-flex items-center gap-1.5 text-zinc-200">
-            <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-500" />
+          <span className="inline-flex items-center gap-1.5 text-emerald-400">
+            <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400" />
             200 OK
           </span>
         </div>
@@ -116,45 +118,49 @@ export function ProjectMockup({ type }: ProjectMockupProps) {
   }
 
   if (type === 'expense') {
+    const bars = [42, 68, 52, 84, 61];
     return (
-      <div className="flex h-full w-full flex-col justify-between rounded-xl border border-white/10 bg-[#0b0c10] p-4 font-mono text-xs">
-        <motion.div
-          initial={{ opacity: 0.6, scale: 0.98 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: true, amount: 0.4 }}
-          transition={{ duration: 0.5 }}
-          className="rounded-lg border border-white/10 bg-zinc-900/80 p-3"
-        >
-          <span className="text-[10px] uppercase tracking-widest text-zinc-500">Current Balance</span>
-          <p className="mt-0.5 text-lg font-bold text-zinc-100">BDT 18,450.00</p>
-          <div className="mt-2 grid grid-cols-2 gap-2 text-[10px]">
-            <div className="rounded border border-white/[0.06] bg-zinc-950 px-2 py-1 text-zinc-300">
-              Income: +32,000
-            </div>
-            <div className="rounded border border-white/[0.06] bg-zinc-950 px-2 py-1 text-zinc-400">
-              Expense: -13,550
+      <div className="flex h-full w-full flex-col justify-between rounded-xl border border-white/10 bg-[#080b12] p-4 font-mono text-xs">
+        <div className="flex items-end justify-between rounded-lg border border-white/10 bg-[#101521] p-3">
+          <div>
+            <span className="text-[10px] uppercase tracking-widest text-zinc-500">Current Balance</span>
+            <p className="mt-0.5 text-lg font-bold text-zinc-100">BDT 18,450</p>
+            <div className="mt-1.5 flex gap-2 text-[10px]">
+              <span className="text-emerald-400">+32,000</span>
+              <span className="text-zinc-500">/</span>
+              <span className="text-sky-300">-13,550</span>
             </div>
           </div>
-        </motion.div>
+
+          {/* Animated mini bar chart */}
+          <div className="flex h-12 items-end gap-1.5">
+            {bars.map((h, i) => (
+              <motion.div
+                key={i}
+                animate={{ height: [`${h * 0.7}%`, `${h}%`, `${h * 0.7}%`] }}
+                transition={{ duration: 2.6, delay: i * 0.25, repeat: Infinity, ease: 'easeInOut' }}
+                className="w-2 rounded-t bg-gradient-to-t from-sky-500/60 to-sky-300"
+              />
+            ))}
+          </div>
+        </div>
 
         <div className="mt-3 space-y-1.5">
           {[
-            { title: 'Freelance Milestone', cat: 'Income', val: '+12,000' },
-            { title: 'Groceries & Transport', cat: 'Expense', val: '-1,450' },
+            { title: 'Freelance Milestone', cat: 'Income · sqflite', val: '+12,000', tone: 'text-emerald-400' },
+            { title: 'Groceries & Transport', cat: 'Expense · sqflite', val: '-1,450', tone: 'text-sky-300' },
           ].map((tx, idx) => (
             <motion.div
               key={tx.title}
-              initial={{ opacity: 0, x: -10 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, amount: 0.4 }}
-              transition={{ duration: 0.45, delay: 0.15 + idx * 0.1 }}
-              className="flex items-center justify-between rounded-lg border border-white/[0.06] bg-zinc-900/50 px-3 py-2 text-[11px]"
+              animate={{ opacity: [0.85, 1, 0.85] }}
+              transition={{ duration: 3, delay: idx * 0.7, repeat: Infinity }}
+              className="flex items-center justify-between rounded-lg border border-white/[0.06] bg-[#0d111b] px-3 py-2 text-[11px]"
             >
               <div>
                 <p className="text-zinc-200">{tx.title}</p>
-                <p className="text-[10px] text-zinc-500">{tx.cat} · sqflite</p>
+                <p className="text-[10px] text-zinc-500">{tx.cat}</p>
               </div>
-              <span className="font-semibold text-zinc-200">{tx.val}</span>
+              <span className={`font-semibold ${tx.tone}`}>{tx.val}</span>
             </motion.div>
           ))}
         </div>
@@ -164,7 +170,7 @@ export function ProjectMockup({ type }: ProjectMockupProps) {
 
   if (type === 'uduchat') {
     return (
-      <div className="flex h-full w-full flex-col justify-between rounded-xl border border-white/10 bg-[#0b0c10] p-4 font-mono text-xs">
+      <div className="flex h-full w-full flex-col justify-between rounded-xl border border-white/10 bg-[#080b12] p-4 font-mono text-xs">
         <div className="flex items-center justify-between border-b border-white/[0.08] pb-2.5">
           <div className="flex items-center gap-2">
             <span className="relative flex h-2 w-2">
@@ -173,43 +179,39 @@ export function ProjectMockup({ type }: ProjectMockupProps) {
             </span>
             <span className="text-sm font-bold text-zinc-100">Udu&apos;s Chat</span>
           </div>
-          <span className="text-[10px] text-zinc-400">E.164 · Firestore</span>
+          <span className="text-[10px] text-sky-300">E.164 · Firestore</span>
         </div>
 
         <div className="my-3 space-y-2 text-[11px]">
           <motion.div
-            initial={{ opacity: 0, x: -12 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, amount: 0.4 }}
-            transition={{ duration: 0.4, delay: 0.1 }}
-            className="w-4/5 rounded-xl rounded-tl-sm border border-white/[0.08] bg-zinc-900 px-3 py-2 text-zinc-300"
+            animate={{ y: [0, -1.5, 0] }}
+            transition={{ duration: 3.6, repeat: Infinity, ease: 'easeInOut' }}
+            className="w-4/5 rounded-xl rounded-tl-sm border border-white/[0.08] bg-[#111623] px-3 py-2 text-zinc-300"
           >
             Voice note · 0:18 · Sent via Compose
           </motion.div>
           <motion.div
-            initial={{ opacity: 0, x: 12 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, amount: 0.4 }}
-            transition={{ duration: 0.4, delay: 0.25 }}
-            className="ml-auto w-4/5 rounded-xl rounded-tr-sm border border-white/15 bg-zinc-800 px-3 py-2 text-zinc-100"
+            animate={{ y: [0, -1.5, 0] }}
+            transition={{ duration: 3.6, delay: 0.5, repeat: Infinity, ease: 'easeInOut' }}
+            className="ml-auto w-4/5 rounded-xl rounded-tr-sm border border-sky-400/25 bg-sky-400/10 px-3 py-2 text-zinc-100"
           >
-            Synced live with read receipts ✓✓
+            Synced live with read receipts <span className="text-sky-300">✓✓</span>
           </motion.div>
-          <div className="flex w-fit items-center gap-1 rounded-full border border-white/[0.06] bg-zinc-900/70 px-2.5 py-1.5">
+          <div className="flex w-fit items-center gap-1 rounded-full border border-white/[0.08] bg-[#111623] px-3 py-1.5">
             {[0, 1, 2].map((dot) => (
               <motion.span
                 key={dot}
-                animate={{ opacity: [0.3, 1, 0.3], y: [0, -2, 0] }}
-                transition={{ duration: 1.2, delay: dot * 0.2, repeat: Infinity }}
-                className="h-1 w-1 rounded-full bg-zinc-400"
+                animate={{ opacity: [0.3, 1, 0.3], y: [0, -2.5, 0] }}
+                transition={{ duration: 1.1, delay: dot * 0.18, repeat: Infinity }}
+                className="h-1.5 w-1.5 rounded-full bg-sky-400"
               />
             ))}
           </div>
         </div>
 
-        <div className="flex items-center justify-between rounded-lg border border-white/[0.07] bg-zinc-950 px-3 py-2 text-[10px] text-zinc-400">
+        <div className="flex items-center justify-between rounded-lg border border-white/[0.07] bg-[#06080d] px-3 py-2 text-[10px] text-zinc-400">
           <span>24h Stories · Group Signaling</span>
-          <span className="text-zinc-200">Online</span>
+          <span className="text-emerald-400">Online</span>
         </div>
       </div>
     );
@@ -217,83 +219,89 @@ export function ProjectMockup({ type }: ProjectMockupProps) {
 
   if (type === 'bdmap') {
     return (
-      <div className="flex h-full w-full flex-col justify-between rounded-xl border border-white/10 bg-[#0b0c10] p-4 font-mono text-xs">
+      <div className="flex h-full w-full flex-col justify-between rounded-xl border border-white/10 bg-[#080b12] p-4 font-mono text-xs">
         <div className="flex items-center justify-between border-b border-white/[0.08] pb-2.5">
           <span className="text-sm font-bold text-zinc-100">Bangladesh GIS</span>
-          <span className="text-[10px] text-zinc-400">64 Districts · 460+ Thanas</span>
+          <span className="text-[10px] text-sky-300">64 Districts · 460+ Thanas</span>
         </div>
 
-        <div className="relative my-3 flex h-24 items-center justify-center overflow-hidden rounded-lg border border-white/[0.07] bg-zinc-950">
-          <svg viewBox="0 0 220 90" className="h-full w-full opacity-80">
-            <motion.path
-              d="M25 65 Q70 20 115 48 T195 28"
+        <div className="relative my-3 flex h-24 items-center justify-center overflow-hidden rounded-lg border border-white/[0.07] bg-[#06080d]">
+          <svg viewBox="0 0 220 90" className="h-full w-full">
+            <path
+              id="bd-route-path"
+              d="M25 65 Q75 18 118 48 T195 26"
               fill="none"
-              stroke="#e4e4e7"
+              stroke="rgba(56,189,248,0.45)"
               strokeWidth="2"
-              strokeDasharray="4 3"
-              initial={{ pathLength: 0, opacity: 0.4 }}
-              whileInView={{ pathLength: 1, opacity: 1 }}
-              viewport={{ once: true, amount: 0.4 }}
-              transition={{ duration: 1.2, ease: 'easeInOut' }}
+              strokeDasharray="5 4"
+            />
+            <motion.circle
+              r="3.5"
+              fill="#38bdf8"
+              animate={{
+                cx: [25, 72, 118, 158, 195],
+                cy: [65, 36, 48, 42, 26],
+              }}
+              transition={{ duration: 3.4, repeat: Infinity, ease: 'easeInOut' }}
             />
             <motion.circle
               cx="25"
               cy="65"
               r="4"
               fill="#fafafa"
-              animate={{ r: [3.5, 5, 3.5] }}
-              transition={{ duration: 2.4, repeat: Infinity }}
+              animate={{ scale: [1, 1.35, 1] }}
+              transition={{ duration: 2.2, repeat: Infinity }}
             />
             <motion.circle
               cx="195"
-              cy="28"
+              cy="26"
               r="4"
-              fill="#fafafa"
-              animate={{ r: [3.5, 5, 3.5] }}
-              transition={{ duration: 2.4, delay: 0.8, repeat: Infinity }}
+              fill="#38bdf8"
+              animate={{ scale: [1, 1.35, 1] }}
+              transition={{ duration: 2.2, delay: 0.7, repeat: Infinity }}
             />
           </svg>
-          <span className="absolute bottom-2 left-2 rounded bg-zinc-900/90 px-2 py-0.5 text-[10px] text-zinc-300">
-            Dhaka → Dinajpur · OSRM Route
+          <span className="absolute bottom-2 left-2 rounded border border-white/10 bg-[#0d111a]/90 px-2 py-0.5 text-[10px] text-zinc-300">
+            Dhaka → Dinajpur · OSRM Live
           </span>
         </div>
 
-        <div className="flex items-center justify-between rounded-lg border border-white/[0.07] bg-zinc-950 px-3 py-2 text-[10px] text-zinc-400">
+        <div className="flex items-center justify-between rounded-lg border border-white/[0.07] bg-[#06080d] px-3 py-2 text-[10px] text-zinc-400">
           <span>Inverse Border Masking</span>
-          <span className="text-zinc-200">Leaflet.js</span>
+          <span className="text-sky-300">Leaflet.js</span>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="flex h-full w-full flex-col justify-between rounded-xl border border-white/10 bg-[#0b0c10] p-4 font-mono text-xs">
+    <div className="flex h-full w-full flex-col justify-between rounded-xl border border-white/10 bg-[#080b12] p-4 font-mono text-xs">
       <div className="flex items-center justify-between border-b border-white/[0.08] pb-2.5">
         <span className="text-sm font-bold text-zinc-100">WeatherLog</span>
-        <span className="text-[10px] text-zinc-400">Open-Meteo</span>
+        <span className="text-[10px] text-sky-300">Open-Meteo</span>
       </div>
 
-      <div className="my-3 flex items-center justify-between rounded-lg border border-white/[0.07] bg-zinc-900/70 p-3.5">
+      <div className="my-3 flex items-center justify-between rounded-lg border border-white/[0.07] bg-[#101521] p-3.5">
         <div>
           <p className="text-[10px] uppercase tracking-wider text-zinc-500">Dhaka, BD</p>
           <p className="mt-0.5 text-2xl font-bold text-zinc-100">27°C</p>
           <p className="text-[11px] text-zinc-400">Clear Sky · Wind 9 km/h</p>
         </div>
         <motion.div
-          animate={{ rotate: 360, scale: [1, 1.06, 1] }}
+          animate={{ rotate: 360, scale: [1, 1.08, 1] }}
           transition={{
-            rotate: { duration: 18, repeat: Infinity, ease: 'linear' },
-            scale: { duration: 3.5, repeat: Infinity, ease: 'easeInOut' },
+            rotate: { duration: 16, repeat: Infinity, ease: 'linear' },
+            scale: { duration: 3.2, repeat: Infinity, ease: 'easeInOut' },
           }}
-          className="flex h-12 w-12 items-center justify-center rounded-full border border-dashed border-white/30 bg-zinc-800/80"
+          className="flex h-12 w-12 items-center justify-center rounded-full border border-dashed border-sky-400/50 bg-sky-400/10"
         >
-          <div className="h-6 w-6 rounded-full bg-zinc-200/90" />
+          <div className="h-6 w-6 rounded-full bg-sky-300/90 shadow-[0_0_16px_rgba(56,189,248,0.45)]" />
         </motion.div>
       </div>
 
-      <div className="flex items-center justify-between rounded-lg border border-white/[0.07] bg-zinc-950 px-3 py-2 text-[10px] text-zinc-400">
+      <div className="flex items-center justify-between rounded-lg border border-white/[0.07] bg-[#06080d] px-3 py-2 text-[10px] text-zinc-400">
         <span>Flask Station Card · Animated SVG</span>
-        <span className="text-zinc-200">Live</span>
+        <span className="text-emerald-400">Live</span>
       </div>
     </div>
   );

@@ -35,9 +35,9 @@ export function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="relative min-h-screen bg-[#09090b] bg-arch-grid text-zinc-100">
-        {/* Ultra-subtle neutral top ambient highlight (non-colorful) */}
-        <div className="pointer-events-none fixed inset-x-0 top-0 h-[420px] bg-[radial-gradient(ellipse_60%_50%_at_50%_0%,rgba(255,255,255,0.045),transparent)]" />
+      <div className="relative min-h-screen bg-[#07090e] bg-arch-grid text-zinc-100">
+        {/* Subtle restrained sky ambient glow at the top */}
+        <div className="pointer-events-none fixed inset-x-0 top-0 h-[440px] bg-[radial-gradient(ellipse_60%_50%_at_50%_0%,rgba(56,189,248,0.08),transparent)]" />
 
         <Navbar activeSection={activeSection} />
 

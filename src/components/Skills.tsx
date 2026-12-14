@@ -29,12 +29,12 @@ export function Skills() {
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.5, delay: (idx % 2) * 0.08, ease: [0.22, 1, 0.36, 1] }}
                 whileHover={{ y: -3 }}
-                className="group relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0f1014]/90 p-6 transition-colors duration-300 hover:border-white/20"
+                className="group relative overflow-hidden rounded-2xl border border-white/[0.08] bg-[#0c1018]/90 p-6 transition-colors duration-300 hover:border-sky-400/30"
               >
-                <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+                <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-sky-400/45 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
 
                 <div className="mb-5 flex items-center gap-3.5">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-zinc-200 transition-all duration-300 group-hover:scale-105 group-hover:border-white/25 group-hover:text-white">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-sky-400/20 bg-sky-400/10 text-sky-300 transition-all duration-300 group-hover:scale-105 group-hover:border-sky-400/40">
                     <Icon className="h-4 w-4" />
                   </div>
                   <h3 className="text-lg font-bold tracking-tight text-zinc-100">
@@ -46,7 +46,7 @@ export function Skills() {
                   {group.items.map((item) => (
                     <span
                       key={item}
-                      className="rounded-lg border border-white/[0.08] bg-zinc-900/80 px-3 py-1.5 font-mono text-xs text-zinc-300 transition-all duration-200 hover:-translate-y-0.5 hover:border-white/30 hover:text-zinc-100"
+                      className="rounded-lg border border-white/[0.08] bg-[#121722]/90 px-3 py-1.5 font-mono text-xs text-zinc-300 transition-all duration-200 hover:-translate-y-0.5 hover:border-sky-400/40 hover:text-white"
                     >
                       {item}
                     </span>
