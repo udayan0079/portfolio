@@ -1,3 +1,4 @@
+import { motion } from 'framer-motion';
 import { Calendar, GraduationCap, Languages, MapPin } from 'lucide-react';
 import { EDUCATION_INFO } from '../data/portfolio';
 import { SectionHeading } from './SectionHeading';
@@ -8,10 +9,18 @@ export function Education() {
       <div className="mx-auto max-w-6xl">
         <SectionHeading eyebrow="Education" titleTop="Academic" titleBottom="Pathway." />
 
-        <div className="rounded-3xl border border-white/[0.08] bg-[#0f1014]/90 p-6 transition-colors hover:border-white/20 sm:p-9">
+        <motion.div
+          initial={{ opacity: 0, y: 28 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+          className="group relative overflow-hidden rounded-3xl border border-white/[0.08] bg-[#0f1014]/90 p-6 transition-colors hover:border-white/20 sm:p-9"
+        >
+          <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/25 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+
           <div className="flex flex-col justify-between gap-4 border-b border-white/[0.08] pb-6 md:flex-row md:items-start">
             <div className="flex items-start gap-4">
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-white/10 bg-white/[0.04] text-zinc-200">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-white/10 bg-white/[0.04] text-zinc-200 transition-transform duration-300 group-hover:scale-105">
                 <GraduationCap className="h-6 w-6" />
               </div>
               <div>
@@ -35,7 +44,7 @@ export function Education() {
             </div>
 
             <div className="inline-flex w-fit shrink-0 items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-3.5 py-1.5 font-mono text-xs text-zinc-200">
-              <span className="h-2 w-2 rounded-full bg-emerald-500" />
+              <span className="h-2 w-2 animate-pulse rounded-full bg-emerald-500" />
               <span>{EDUCATION_INFO.status}</span>
             </div>
           </div>
@@ -48,7 +57,7 @@ export function Education() {
             {EDUCATION_INFO.coursework.map((course) => (
               <span
                 key={course}
-                className="rounded-lg border border-white/[0.08] bg-zinc-900/70 px-3.5 py-1.5 font-mono text-xs text-zinc-300"
+                className="rounded-lg border border-white/[0.08] bg-zinc-900/70 px-3.5 py-1.5 font-mono text-xs text-zinc-300 transition-colors hover:border-white/25 hover:text-zinc-100"
               >
                 {course}
               </span>
@@ -72,7 +81,7 @@ export function Education() {
               ))}
             </div>
           </div>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowRight, Check, Copy, Cpu, GraduationCap, Layers, Play, Rocket, Terminal } from 'lucide-react';
 import {
   ABOUT_CODE_LINES,
@@ -33,7 +34,13 @@ export function About() {
       <div className="mx-auto max-w-6xl">
         <SectionHeading eyebrow="About Me" titleTop="The Person" titleBottom="Behind It." />
 
-        <div className="rounded-3xl border border-white/[0.08] bg-[#0e0f13]/80 p-5 backdrop-blur-sm sm:p-8">
+        <motion.div
+          initial={{ opacity: 0, y: 28 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+          className="rounded-3xl border border-white/[0.08] bg-[#0e0f13]/80 p-5 backdrop-blur-sm sm:p-8"
+        >
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
             {/* Left: Interactive Dart Code Editor Window */}
             <div className="flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#090a0d] lg:col-span-7">
@@ -53,7 +60,7 @@ export function About() {
                   <button
                     type="button"
                     onClick={() => setHasRun((prev) => !prev)}
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-white/20 bg-zinc-100 px-3 py-1 font-mono text-xs font-semibold text-zinc-950 transition-colors hover:bg-white"
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-white/20 bg-zinc-100 px-3 py-1 font-mono text-xs font-semibold text-zinc-950 transition-all hover:bg-white active:scale-95"
                   >
                     <Play className="h-3 w-3 fill-current" />
                     <span>{hasRun ? 'Hide Output' : 'Run'}</span>
@@ -94,31 +101,52 @@ export function About() {
                 ))}
               </div>
 
-              {hasRun && (
-                <div className="border-t border-white/10 bg-[#0c0d11] px-4 py-3.5 font-mono text-xs">
-                  <div className="mb-2 flex items-center gap-2 text-zinc-400">
-                    <Terminal className="h-3.5 w-3.5" />
-                    <span>Console Output</span>
-                  </div>
-                  <div className="space-y-1 text-zinc-300">
-                    {ABOUT_TERMINAL_OUTPUT.map((outLine, i) => (
-                      <div key={i} className={i === 0 ? 'text-zinc-500' : 'text-zinc-200'}>
-                        {outLine}
+              <AnimatePresence>
+                {hasRun && (
+                  <motion.div
+                    initial={{ opacity: 0, height: 0 }}
+                    animate={{ opacity: 1, height: 'auto' }}
+                    exit={{ opacity: 0, height: 0 }}
+                    transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+                    className="overflow-hidden border-t border-white/10 bg-[#0c0d11]"
+                  >
+                    <div className="px-4 py-3.5 font-mono text-xs">
+                      <div className="mb-2 flex items-center gap-2 text-zinc-400">
+                        <Terminal className="h-3.5 w-3.5" />
+                        <span>Console Output</span>
                       </div>
-                    ))}
-                  </div>
-                </div>
-              )}
+                      <div className="space-y-1 text-zinc-300">
+                        {ABOUT_TERMINAL_OUTPUT.map((outLine, i) => (
+                          <motion.div
+                            key={i}
+                            initial={{ opacity: 0, x: -6 }}
+                            animate={{ opacity: 1, x: 0 }}
+                            transition={{ delay: i * 0.04, duration: 0.25 }}
+                            className={i === 0 ? 'text-zinc-500' : 'text-zinc-200'}
+                          >
+                            {outLine}
+                          </motion.div>
+                        ))}
+                      </div>
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
             </div>
 
             {/* Right: 2x2 Bento Info Cards */}
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-5">
-              {BENTO_CARDS.map((card) => {
+              {BENTO_CARDS.map((card, idx) => {
                 const Icon = BENTO_ICONS[card.icon];
                 return (
-                  <div
+                  <motion.div
                     key={card.eyebrow}
-                    className="flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#13141a]/80 p-5 transition-colors hover:border-white/20"
+                    initial={{ opacity: 0, y: 18 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true, amount: 0.2 }}
+                    transition={{ duration: 0.45, delay: idx * 0.07, ease: [0.22, 1, 0.36, 1] }}
+                    whileHover={{ y: -3 }}
+                    className="flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#13141a]/80 p-5 transition-colors hover:border-white/25"
                   >
                     <div className="mb-5 flex h-9 w-9 items-center justify-center rounded-xl border border-white/10 bg-white/[0.04] text-zinc-200">
                       <Icon className="h-4 w-4" />
@@ -132,7 +160,7 @@ export function About() {
                         {card.description}
                       </p>
                     </div>
-                  </div>
+                  </motion.div>
                 );
               })}
             </div>
@@ -144,13 +172,13 @@ export function About() {
             </p>
             <a
               href="#contact"
-              className="inline-flex shrink-0 items-center gap-2 rounded-xl border border-white/15 bg-white/[0.04] px-4 py-2 font-mono text-xs font-medium text-zinc-100 transition-all hover:border-white/35 hover:bg-zinc-100 hover:text-zinc-950"
+              className="group inline-flex shrink-0 items-center gap-2 rounded-xl border border-white/15 bg-white/[0.04] px-4 py-2 font-mono text-xs font-medium text-zinc-100 transition-all hover:border-white/35 hover:bg-zinc-100 hover:text-zinc-950"
             >
               <span>Let&apos;s Talk</span>
-              <ArrowRight className="h-3.5 w-3.5" />
+              <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
             </a>
           </div>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

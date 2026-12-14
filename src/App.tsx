@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { MotionConfig } from 'framer-motion';
 import { About } from './components/About';
 import { Contact } from './components/Contact';
 import { Education } from './components/Education';
@@ -33,23 +34,25 @@ export function App() {
   }, []);
 
   return (
-    <div className="relative min-h-screen bg-[#09090b] bg-arch-grid text-zinc-100">
-      {/* Ultra-subtle neutral top ambient highlight (non-colorful) */}
-      <div className="pointer-events-none fixed inset-x-0 top-0 h-[420px] bg-[radial-gradient(ellipse_60%_50%_at_50%_0%,rgba(255,255,255,0.045),transparent)]" />
+    <MotionConfig reducedMotion="user">
+      <div className="relative min-h-screen bg-[#09090b] bg-arch-grid text-zinc-100">
+        {/* Ultra-subtle neutral top ambient highlight (non-colorful) */}
+        <div className="pointer-events-none fixed inset-x-0 top-0 h-[420px] bg-[radial-gradient(ellipse_60%_50%_at_50%_0%,rgba(255,255,255,0.045),transparent)]" />
 
-      <Navbar activeSection={activeSection} />
+        <Navbar activeSection={activeSection} />
 
-      <main className="relative z-10">
-        <Hero />
-        <About />
-        <Skills />
-        <Education />
-        <Projects />
-        <Contact />
-      </main>
+        <main className="relative z-10">
+          <Hero />
+          <About />
+          <Skills />
+          <Education />
+          <Projects />
+          <Contact />
+        </main>
 
-      <Footer />
-    </div>
+        <Footer />
+      </div>
+    </MotionConfig>
   );
 }
 

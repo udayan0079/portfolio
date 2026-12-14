@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowUpRight, Check, CheckCircle2, Copy, Mail, MessageCircle, Phone, Send } from 'lucide-react';
 import { PROFILE } from '../data/portfolio';
 import { SectionHeading } from './SectionHeading';
@@ -68,7 +69,13 @@ export function Contact() {
       <div className="mx-auto max-w-6xl">
         <SectionHeading eyebrow="Contact" titleTop="Let's" titleBottom="Connect." />
 
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+        <motion.div
+          initial={{ opacity: 0, y: 26 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.15 }}
+          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+          className="grid grid-cols-1 gap-6 lg:grid-cols-12"
+        >
           {/* Left: Contact Info Cards */}
           <div className="flex flex-col divide-y divide-white/[0.08] overflow-hidden rounded-3xl border border-white/[0.08] bg-[#0f1014]/90 lg:col-span-4">
             {channels.map(({ label, value, action, href, icon: Icon, external, canCopy }) => (
@@ -119,108 +126,125 @@ export function Contact() {
 
           {/* Right: Contact Form */}
           <div className="rounded-3xl border border-white/[0.08] bg-[#0f1014]/90 p-6 sm:p-8 lg:col-span-8">
-            {submitted ? (
-              <div className="flex h-full min-h-[320px] flex-col items-center justify-center text-center">
-                <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-full border border-white/20 bg-white/[0.06] text-zinc-100">
-                  <CheckCircle2 className="h-6 w-6" />
-                </div>
-                <h3 className="text-2xl font-bold text-zinc-100">Message Ready!</h3>
-                <p className="mt-2 max-w-md text-sm leading-relaxed text-zinc-400">
-                  Thanks for reaching out, {name}. Click below to send directly from your email
-                  app, or reach me anytime at <span className="text-zinc-200">{PROFILE.email}</span>.
-                </p>
-                <div className="mt-6 flex flex-wrap justify-center gap-3">
-                  <a
-                    href={mailtoLink}
-                    className="inline-flex items-center gap-2 rounded-xl border border-zinc-200 bg-zinc-100 px-5 py-2.5 font-mono text-xs font-semibold text-zinc-950 transition-colors hover:bg-white"
-                  >
-                    <Send className="h-3.5 w-3.5" />
-                    <span>Open in Email App</span>
-                  </a>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setSubmitted(false);
-                      setName('');
-                      setEmail('');
-                      setMessage('');
-                    }}
-                    className="rounded-xl border border-white/15 bg-white/[0.03] px-5 py-2.5 font-mono text-xs text-zinc-300 transition-colors hover:border-white/30 hover:text-white"
-                  >
-                    Send Another Message
-                  </button>
-                </div>
-              </div>
-            ) : (
-              <form onSubmit={handleSubmit} className="flex h-full flex-col justify-between gap-5">
-                <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-                  <div>
+            <AnimatePresence mode="wait">
+              {submitted ? (
+                <motion.div
+                  key="submitted"
+                  initial={{ opacity: 0, scale: 0.97 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.97 }}
+                  transition={{ duration: 0.25 }}
+                  className="flex h-full min-h-[320px] flex-col items-center justify-center text-center"
+                >
+                  <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-full border border-white/20 bg-white/[0.06] text-zinc-100">
+                    <CheckCircle2 className="h-6 w-6" />
+                  </div>
+                  <h3 className="text-2xl font-bold text-zinc-100">Message Ready!</h3>
+                  <p className="mt-2 max-w-md text-sm leading-relaxed text-zinc-400">
+                    Thanks for reaching out, {name}. Click below to send directly from your email
+                    app, or reach me anytime at <span className="text-zinc-200">{PROFILE.email}</span>.
+                  </p>
+                  <div className="mt-6 flex flex-wrap justify-center gap-3">
+                    <a
+                      href={mailtoLink}
+                      className="inline-flex items-center gap-2 rounded-xl border border-zinc-200 bg-zinc-100 px-5 py-2.5 font-mono text-xs font-semibold text-zinc-950 transition-colors hover:bg-white"
+                    >
+                      <Send className="h-3.5 w-3.5" />
+                      <span>Open in Email App</span>
+                    </a>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setSubmitted(false);
+                        setName('');
+                        setEmail('');
+                        setMessage('');
+                      }}
+                      className="rounded-xl border border-white/15 bg-white/[0.03] px-5 py-2.5 font-mono text-xs text-zinc-300 transition-colors hover:border-white/30 hover:text-white"
+                    >
+                      Send Another Message
+                    </button>
+                  </div>
+                </motion.div>
+              ) : (
+                <motion.form
+                  key="form"
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.16 }}
+                  onSubmit={handleSubmit}
+                  className="flex h-full flex-col justify-between gap-5"
+                >
+                  <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                    <div>
+                      <label
+                        htmlFor="contact-name"
+                        className="mb-2 block text-xs font-semibold text-zinc-300"
+                      >
+                        Your Name
+                      </label>
+                      <input
+                        id="contact-name"
+                        type="text"
+                        required
+                        value={name}
+                        onChange={(e) => setName(e.target.value)}
+                        placeholder="John Doe"
+                        className="w-full rounded-xl border border-white/10 bg-[#14161c] px-4 py-3 text-sm text-zinc-100 placeholder-zinc-600 outline-none transition-colors focus:border-white/35"
+                      />
+                    </div>
+                    <div>
+                      <label
+                        htmlFor="contact-email"
+                        className="mb-2 block text-xs font-semibold text-zinc-300"
+                      >
+                        Your Email
+                      </label>
+                      <input
+                        id="contact-email"
+                        type="email"
+                        required
+                        value={email}
+                        onChange={(e) => setEmail(e.target.value)}
+                        placeholder="you@example.com"
+                        className="w-full rounded-xl border border-white/10 bg-[#14161c] px-4 py-3 text-sm text-zinc-100 placeholder-zinc-600 outline-none transition-colors focus:border-white/35"
+                      />
+                    </div>
+                  </div>
+
+                  <div className="flex-1">
                     <label
-                      htmlFor="contact-name"
+                      htmlFor="contact-message"
                       className="mb-2 block text-xs font-semibold text-zinc-300"
                     >
-                      Your Name
+                      Your Message
                     </label>
-                    <input
-                      id="contact-name"
-                      type="text"
+                    <textarea
+                      id="contact-message"
                       required
-                      value={name}
-                      onChange={(e) => setName(e.target.value)}
-                      placeholder="John Doe"
-                      className="w-full rounded-xl border border-white/10 bg-[#14161c] px-4 py-3 text-sm text-zinc-100 placeholder-zinc-600 outline-none transition-colors focus:border-white/35"
+                      rows={6}
+                      value={message}
+                      onChange={(e) => setMessage(e.target.value)}
+                      placeholder="Tell me about your project or role..."
+                      className="h-full min-h-[150px] w-full resize-none rounded-xl border border-white/10 bg-[#14161c] px-4 py-3 text-sm text-zinc-100 placeholder-zinc-600 outline-none transition-colors focus:border-white/35"
                     />
                   </div>
+
                   <div>
-                    <label
-                      htmlFor="contact-email"
-                      className="mb-2 block text-xs font-semibold text-zinc-300"
+                    <button
+                      type="submit"
+                      className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-zinc-200 bg-zinc-100 px-6 py-3.5 font-mono text-sm font-semibold text-zinc-950 transition-all hover:bg-white active:scale-[0.99] sm:w-auto"
                     >
-                      Your Email
-                    </label>
-                    <input
-                      id="contact-email"
-                      type="email"
-                      required
-                      value={email}
-                      onChange={(e) => setEmail(e.target.value)}
-                      placeholder="you@example.com"
-                      className="w-full rounded-xl border border-white/10 bg-[#14161c] px-4 py-3 text-sm text-zinc-100 placeholder-zinc-600 outline-none transition-colors focus:border-white/35"
-                    />
+                      <span>Send Message</span>
+                      <Send className="h-4 w-4" />
+                    </button>
                   </div>
-                </div>
-
-                <div className="flex-1">
-                  <label
-                    htmlFor="contact-message"
-                    className="mb-2 block text-xs font-semibold text-zinc-300"
-                  >
-                    Your Message
-                  </label>
-                  <textarea
-                    id="contact-message"
-                    required
-                    rows={6}
-                    value={message}
-                    onChange={(e) => setMessage(e.target.value)}
-                    placeholder="Tell me about your project or role..."
-                    className="h-full min-h-[150px] w-full resize-none rounded-xl border border-white/10 bg-[#14161c] px-4 py-3 text-sm text-zinc-100 placeholder-zinc-600 outline-none transition-colors focus:border-white/35"
-                  />
-                </div>
-
-                <div>
-                  <button
-                    type="submit"
-                    className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-zinc-200 bg-zinc-100 px-6 py-3.5 font-mono text-sm font-semibold text-zinc-950 transition-all hover:bg-white active:scale-[0.99] sm:w-auto"
-                  >
-                    <span>Send Message</span>
-                    <Send className="h-4 w-4" />
-                  </button>
-                </div>
-              </form>
-            )}
+                </motion.form>
+              )}
+            </AnimatePresence>
           </div>
-        </div>
+        </motion.div>
       </div>
     </section>
   );
