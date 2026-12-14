@@ -1,0 +1,79 @@
+import { Calendar, GraduationCap, Languages, MapPin } from 'lucide-react';
+import { EDUCATION_INFO } from '../data/portfolio';
+import { SectionHeading } from './SectionHeading';
+
+export function Education() {
+  return (
+    <section id="education" className="relative px-5 py-20 sm:px-8 lg:py-28">
+      <div className="mx-auto max-w-6xl">
+        <SectionHeading eyebrow="Education" titleTop="Academic" titleBottom="Pathway." />
+
+        <div className="rounded-3xl border border-white/[0.08] bg-[#0f1014]/90 p-6 transition-colors hover:border-white/20 sm:p-9">
+          <div className="flex flex-col justify-between gap-4 border-b border-white/[0.08] pb-6 md:flex-row md:items-start">
+            <div className="flex items-start gap-4">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-white/10 bg-white/[0.04] text-zinc-200">
+                <GraduationCap className="h-6 w-6" />
+              </div>
+              <div>
+                <h3 className="text-xl font-extrabold tracking-tight text-zinc-100 sm:text-2xl">
+                  {EDUCATION_INFO.degree}
+                </h3>
+                <p className="mt-1 text-sm font-medium text-zinc-300 sm:text-base">
+                  {EDUCATION_INFO.institution}
+                </p>
+                <div className="mt-2.5 flex flex-wrap items-center gap-4 font-mono text-xs text-zinc-400">
+                  <span className="inline-flex items-center gap-1.5">
+                    <MapPin className="h-3.5 w-3.5" />
+                    {EDUCATION_INFO.location}
+                  </span>
+                  <span className="inline-flex items-center gap-1.5">
+                    <Calendar className="h-3.5 w-3.5" />
+                    {EDUCATION_INFO.period}
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <div className="inline-flex w-fit shrink-0 items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-3.5 py-1.5 font-mono text-xs text-zinc-200">
+              <span className="h-2 w-2 rounded-full bg-emerald-500" />
+              <span>{EDUCATION_INFO.status}</span>
+            </div>
+          </div>
+
+          <p className="mt-6 max-w-3xl text-sm leading-relaxed text-zinc-400 sm:text-base">
+            {EDUCATION_INFO.summary}
+          </p>
+
+          <div className="mt-6 flex flex-wrap gap-2.5">
+            {EDUCATION_INFO.coursework.map((course) => (
+              <span
+                key={course}
+                className="rounded-lg border border-white/[0.08] bg-zinc-900/70 px-3.5 py-1.5 font-mono text-xs text-zinc-300"
+              >
+                {course}
+              </span>
+            ))}
+          </div>
+
+          <div className="mt-6 border-t border-white/[0.08] pt-5">
+            <div className="mb-3 flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-zinc-400">
+              <Languages className="h-3.5 w-3.5" />
+              <span>Languages</span>
+            </div>
+            <div className="flex flex-wrap gap-2.5">
+              {EDUCATION_INFO.languages.map((lang) => (
+                <span
+                  key={lang.name}
+                  className="rounded-lg border border-white/[0.08] bg-zinc-900/80 px-3.5 py-1.5 font-mono text-xs text-zinc-300"
+                >
+                  <strong className="font-semibold text-zinc-100">{lang.name}:</strong>{' '}
+                  {lang.level}
+                </span>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
