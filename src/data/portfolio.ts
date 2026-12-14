@@ -1,3 +1,8 @@
+export interface ProjectScreenshot {
+  src: string;
+  label: string;
+}
+
 export interface ProjectItem {
   id: string;
   number: string;
@@ -8,6 +13,9 @@ export interface ProjectItem {
   stack: string[];
   githubUrl: string;
   liveUrl?: string;
+  releaseUrl?: string;
+  releaseLabel?: string;
+  screenshots?: ProjectScreenshot[];
   mockupType: 'smartvote' | 'craftybay' | 'expense' | 'uduchat' | 'bdmap' | 'weatherlog';
   highlights: string[];
 }
@@ -177,6 +185,15 @@ export const PROJECTS: ProjectItem[] = [
       'A Play-Store-ready real-time election platform built with Flutter, Firebase Auth (Google Sign-In & Gmail), and Cloud Firestore — featuring 6-character election codes, Employee/Student ID allowlists, dual transaction locks, SHA-256 receipts, and a 50-language guide.',
     stack: ['Flutter', 'Dart', 'Provider', 'Firebase Auth', 'Cloud Firestore', 'Google Sign-In', 'SHA-256'],
     githubUrl: 'https://github.com/udayan0079/online-voting-app',
+    releaseUrl: 'https://github.com/udayan0079/online-voting-app/blob/main/apk/README.md',
+    releaseLabel: 'APK v2.0.2',
+    screenshots: [
+      { src: '/projects/smartvote/04_live_voting.jpg', label: 'Live Voting' },
+      { src: '/projects/smartvote/02_join_code.jpg', label: 'Join Code' },
+      { src: '/projects/smartvote/03_create_allowlist.jpg', label: 'Allowlist' },
+      { src: '/projects/smartvote/05_voted.jpg', label: 'Voted' },
+      { src: '/projects/smartvote/01_signin.jpg', label: 'Sign In' },
+    ],
     mockupType: 'smartvote',
     highlights: ['6-char election code', 'Firestore transaction lock', 'SHA-256 audit ledger'],
   },

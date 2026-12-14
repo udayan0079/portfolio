@@ -1,7 +1,7 @@
 import { useRef, useState, type MouseEvent } from 'react';
 import { AnimatePresence, motion, useScroll, useTransform } from 'framer-motion';
-import { ArrowUpRight, Github } from 'lucide-react';
-import { PROFILE, PROJECTS, type ProjectItem } from '../data/portfolio';
+import { ArrowUpRight, ChevronLeft, ChevronRight, Download, Github, X } from 'lucide-react';
+import { PROFILE, PROJECTS, type ProjectItem, type ProjectScreenshot } from '../data/portfolio';
 import { ProjectMockup } from './ProjectMockup';
 import { SectionHeading } from './SectionHeading';
 
@@ -11,9 +11,10 @@ interface ProjectCardProps {
   project: ProjectItem;
   index: number;
   total: number;
+  onOpenGallery?: (shots: ProjectScreenshot[], startIndex: number, title: string) => void;
 }
 
-function ProjectCard({ project, index, total }: ProjectCardProps) {
+function ProjectCard({ project, index, total, onOpenGallery }: ProjectCardProps) {
   const cardRef = useRef<HTMLDivElement>(null);
   const [spot, setSpot] = useState({ x: 50, y: 50, active: false });
 
@@ -65,10 +66,18 @@ function ProjectCard({ project, index, total }: ProjectCardProps) {
         {/* Top metallic sky hairline sheen */}
         <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-sky-400/45 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
 
-        {/* Left: Animated UI Mockup */}
+        {/* Left: Animated UI Mockup / Real App Screenshot Gallery */}
         <motion.div style={{ y: mockupY }} className="lg:col-span-5">
           <div className="h-full min-h-[225px] rounded-2xl border border-white/[0.08] bg-[#07090e] p-2.5 transition-all duration-300 group-hover:border-sky-400/25 group-hover:scale-[1.01]">
-            <ProjectMockup type={project.mockupType} />
+            <ProjectMockup
+              type={project.mockupType}
+              screenshots={project.screenshots}
+              onOpenGallery={
+                project.screenshots && onOpenGallery
+                  ? (idx) => onOpenGallery(project.screenshots!, idx, project.title)
+                  : undefined
+              }
+            />
           </div>
         </motion.div>
 
@@ -130,6 +139,18 @@ function ProjectCard({ project, index, total }: ProjectCardProps) {
                 <ArrowUpRight className="relative z-10 h-3.5 w-3.5 transition-transform duration-200 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
               </a>
             )}
+            {project.releaseUrl && (
+              <a
+                href={project.releaseUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="group/btn relative inline-flex items-center gap-2 overflow-hidden rounded-xl border border-sky-400 bg-sky-400/10 px-4 py-2 font-mono text-xs font-semibold text-sky-300 transition-colors hover:text-slate-950"
+              >
+                <span className="pointer-events-none absolute -left-[15%] top-0 h-full w-[130%] -translate-x-full rounded-r-full bg-sky-400 transition-transform duration-500 ease-[cubic-bezier(0.25,1,0.5,1)] group-hover/btn:translate-x-0" />
+                <Download className="relative z-10 h-3.5 w-3.5" />
+                <span className="relative z-10">{project.releaseLabel ?? 'Release APK'}</span>
+              </a>
+            )}
             <a
               href={project.githubUrl}
               target="_blank"
@@ -149,6 +170,11 @@ function ProjectCard({ project, index, total }: ProjectCardProps) {
 
 export function Projects() {
   const [filter, setFilter] = useState<FilterType>('all');
+  const [gallery, setGallery] = useState<{
+    shots: ProjectScreenshot[];
+    index: number;
+    title: string;
+  } | null>(null);
 
   const visibleProjects =
     filter === 'all' ? PROJECTS : PROJECTS.filter((p) => p.category === filter);
@@ -201,6 +227,7 @@ export function Projects() {
                 project={project}
                 index={idx}
                 total={visibleProjects.length}
+                onOpenGallery={(shots, index, title) => setGallery({ shots, index, title })}
               />
             ))}
           </AnimatePresence>
@@ -224,6 +251,85 @@ export function Projects() {
           </a>
         </motion.div>
       </div>
+
+      {/* Full-size Screenshot Gallery Modal (rendered outside card transforms) */}
+      <AnimatePresence>
+        {gallery && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setGallery(null)}
+            className="fixed inset-0 z-[100] flex items-center justify-center bg-black/85 p-4 backdrop-blur-md"
+          >
+            <motion.div
+              initial={{ scale: 0.94, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              exit={{ scale: 0.94, opacity: 0 }}
+              transition={{ duration: 0.2 }}
+              onClick={(e) => e.stopPropagation()}
+              className="relative flex max-h-[92vh] w-full max-w-md flex-col items-center rounded-3xl border border-white/15 bg-[#0c1018] p-5 shadow-2xl"
+            >
+              <div className="mb-3 flex w-full items-center justify-between">
+                <div>
+                  <p className="font-mono text-[10px] uppercase tracking-widest text-sky-400">
+                    {gallery.title} · {gallery.index + 1} / {gallery.shots.length}
+                  </p>
+                  <p className="text-sm font-bold text-zinc-100">
+                    {gallery.shots[gallery.index].label}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setGallery(null)}
+                  aria-label="Close gallery"
+                  className="flex h-8 w-8 items-center justify-center rounded-full border border-white/15 bg-white/[0.05] text-zinc-300 hover:text-white"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              </div>
+
+              <div className="relative flex w-full items-center justify-center gap-2">
+                <button
+                  type="button"
+                  onClick={() =>
+                    setGallery((prev) =>
+                      prev
+                        ? { ...prev, index: (prev.index - 1 + prev.shots.length) % prev.shots.length }
+                        : null,
+                    )
+                  }
+                  aria-label="Previous screenshot"
+                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/[0.05] text-zinc-200 hover:border-sky-400/50 hover:text-sky-300"
+                >
+                  <ChevronLeft className="h-4 w-4" />
+                </button>
+
+                <div className="max-h-[70vh] overflow-hidden rounded-2xl border border-white/15 bg-white">
+                  <img
+                    src={gallery.shots[gallery.index].src}
+                    alt={gallery.shots[gallery.index].label}
+                    className="max-h-[70vh] w-auto object-contain"
+                  />
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() =>
+                    setGallery((prev) =>
+                      prev ? { ...prev, index: (prev.index + 1) % prev.shots.length } : null,
+                    )
+                  }
+                  aria-label="Next screenshot"
+                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/[0.05] text-zinc-200 hover:border-sky-400/50 hover:text-sky-300"
+                >
+                  <ChevronRight className="h-4 w-4" />
+                </button>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 }

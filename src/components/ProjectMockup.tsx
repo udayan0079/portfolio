@@ -1,14 +1,153 @@
-import { motion } from 'framer-motion';
-import type { ProjectItem } from '../data/portfolio';
+import { useEffect, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { Expand } from 'lucide-react';
+import type { ProjectItem, ProjectScreenshot } from '../data/portfolio';
 
 interface ProjectMockupProps {
   type: ProjectItem['mockupType'];
+  screenshots?: ProjectScreenshot[];
+  onOpenGallery?: (index: number) => void;
+}
+
+function ScreenshotStage({
+  screenshots,
+  onOpenGallery,
+}: {
+  screenshots: ProjectScreenshot[];
+  onOpenGallery?: (index: number) => void;
+}) {
+  const [active, setActive] = useState(0);
+  const [paused, setPaused] = useState(false);
+
+  useEffect(() => {
+    if (paused || screenshots.length <= 1) return;
+    const timer = setInterval(() => {
+      setActive((prev) => (prev + 1) % screenshots.length);
+    }, 3200);
+    return () => clearInterval(timer);
+  }, [paused, screenshots.length]);
+
+  const prevIdx = (active - 1 + screenshots.length) % screenshots.length;
+  const nextIdx = (active + 1) % screenshots.length;
+
+  return (
+    <div
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      className="relative flex h-full min-h-[255px] w-full flex-col justify-between overflow-hidden rounded-xl border border-white/10 bg-[#070a11] p-3"
+    >
+      {/* Subtle studio lighting behind the 3 phone frames */}
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_50%_45%,rgba(56,189,248,0.16),transparent_68%)]" />
+
+      <div className="relative z-10 flex items-center justify-between px-1 font-mono text-[10px]">
+        <span className="inline-flex items-center gap-1.5 text-sky-300">
+          <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400" />
+          <span>v2.0.2 · App Screens</span>
+        </span>
+        {onOpenGallery && (
+          <button
+            type="button"
+            onClick={() => onOpenGallery(active)}
+            aria-label="Expand SmartVote screenshots"
+            className="inline-flex items-center gap-1 rounded-md border border-white/15 bg-white/[0.04] px-2 py-0.5 text-[10px] text-zinc-300 transition-colors hover:border-sky-400/45 hover:text-sky-300"
+          >
+            <Expand className="h-2.5 w-2.5" />
+            <span>Zoom</span>
+          </button>
+        )}
+      </div>
+
+      {/* 3-phone studio showcase */}
+      <div className="relative z-10 my-2 flex flex-1 items-center justify-center gap-2 sm:gap-3">
+        {/* Left recessed screen */}
+        <button
+          type="button"
+          onClick={() => setActive(prevIdx)}
+          aria-label={`View ${screenshots[prevIdx].label}`}
+          className="hidden h-[178px] w-[86px] shrink-0 -rotate-3 overflow-hidden rounded-[14px] border border-white/15 bg-zinc-950 opacity-70 shadow-lg transition-all duration-300 hover:opacity-95 hover:scale-105 sm:block"
+        >
+          <img
+            src={screenshots[prevIdx].src}
+            alt={screenshots[prevIdx].label}
+            className="h-full w-full object-cover object-top"
+          />
+        </button>
+
+        {/* Center hero phone frame */}
+        <div
+          onClick={() => onOpenGallery?.(active)}
+          role={onOpenGallery ? 'button' : undefined}
+          tabIndex={onOpenGallery ? 0 : undefined}
+          onKeyDown={(e) => {
+            if (onOpenGallery && (e.key === 'Enter' || e.key === ' ')) {
+              e.preventDefault();
+              onOpenGallery(active);
+            }
+          }}
+          className="relative h-[212px] w-[104px] shrink-0 cursor-pointer overflow-hidden rounded-[18px] border-2 border-sky-400/40 bg-zinc-950 p-[2px] shadow-[0_14px_35px_rgba(0,0,0,0.75)] transition-transform duration-300 hover:scale-[1.03] sm:h-[222px] sm:w-[110px]"
+        >
+          <div className="h-full w-full overflow-hidden rounded-[14px] bg-white">
+            <AnimatePresence mode="wait">
+              <motion.img
+                key={screenshots[active].src}
+                src={screenshots[active].src}
+                alt={screenshots[active].label}
+                initial={{ opacity: 0.2, scale: 0.96 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0.2, scale: 1.02 }}
+                transition={{ duration: 0.28, ease: 'easeOut' }}
+                className="h-full w-full object-cover object-top"
+              />
+            </AnimatePresence>
+          </div>
+        </div>
+
+        {/* Right recessed screen */}
+        <button
+          type="button"
+          onClick={() => setActive(nextIdx)}
+          aria-label={`View ${screenshots[nextIdx].label}`}
+          className="hidden h-[178px] w-[86px] shrink-0 rotate-3 overflow-hidden rounded-[14px] border border-white/15 bg-zinc-950 opacity-70 shadow-lg transition-all duration-300 hover:opacity-95 hover:scale-105 sm:block"
+        >
+          <img
+            src={screenshots[nextIdx].src}
+            alt={screenshots[nextIdx].label}
+            className="h-full w-full object-cover object-top"
+          />
+        </button>
+      </div>
+
+      {/* Screen selector pills */}
+      <div className="relative z-10 flex flex-wrap items-center justify-center gap-1">
+        {screenshots.map((shot, idx) => {
+          const isCurrent = idx === active;
+          return (
+            <button
+              key={shot.label}
+              type="button"
+              onClick={() => setActive(idx)}
+              className={`rounded-full px-2 py-0.5 font-mono text-[10px] transition-all ${
+                isCurrent
+                  ? 'bg-sky-400 font-semibold text-slate-950'
+                  : 'border border-white/10 bg-white/[0.04] text-zinc-400 hover:text-zinc-100'
+              }`}
+            >
+              {shot.label}
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
 }
 
 /**
- * Animated UI preview cards with continuous subtle live motion inside each project showcase.
+ * Animated UI preview cards with real screenshot gallery support + continuous subtle live motion.
  */
-export function ProjectMockup({ type }: ProjectMockupProps) {
+export function ProjectMockup({ type, screenshots, onOpenGallery }: ProjectMockupProps) {
+  if (screenshots && screenshots.length > 0) {
+    return <ScreenshotStage screenshots={screenshots} onOpenGallery={onOpenGallery} />;
+  }
   if (type === 'smartvote') {
     return (
       <div className="flex h-full w-full flex-col justify-between rounded-xl border border-white/10 bg-[#080b12] p-4 font-mono text-xs">
