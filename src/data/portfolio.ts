@@ -170,15 +170,15 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: 'smartvote',
     number: '01',
-    title: 'SmartVote Corporate',
+    title: 'SmartVote',
     category: 'flutter',
-    subtitle: 'Enterprise Multi-Tenant Voting App',
+    subtitle: 'Real-Time Live Election & Voting App (v2.0.2)',
     description:
-      'A multi-tenant corporate online voting system combining a modular Flutter app with a Node.js, Express, and MongoDB backend featuring organization isolation, employee ID whitelisting, JWT auth, and cryptographic vote receipts.',
-    stack: ['Flutter', 'Dart', 'Provider', 'Node.js', 'Express', 'MongoDB', 'JWT'],
+      'A Play-Store-ready real-time election platform built with Flutter, Firebase Auth (Google Sign-In & Gmail), and Cloud Firestore — featuring 6-character election codes, Employee/Student ID allowlists, dual transaction locks, SHA-256 receipts, and a 50-language guide.',
+    stack: ['Flutter', 'Dart', 'Provider', 'Firebase Auth', 'Cloud Firestore', 'Google Sign-In', 'SHA-256'],
     githubUrl: 'https://github.com/udayan0079/online-voting-app',
     mockupType: 'smartvote',
-    highlights: ['Org-level isolation', 'Employee ID whitelist', 'Tamper-evident receipt hash'],
+    highlights: ['6-char election code', 'Firestore transaction lock', 'SHA-256 audit ledger'],
   },
   {
     id: 'craftybay',

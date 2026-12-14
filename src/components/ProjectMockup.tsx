@@ -15,10 +15,10 @@ export function ProjectMockup({ type }: ProjectMockupProps) {
         <div className="flex items-center justify-between border-b border-white/[0.08] pb-2.5">
           <div>
             <span className="text-[10px] uppercase tracking-widest text-sky-400/80">
-              ORG: DHAKA-CORP
+              CODE: U7RVJ9 · FIRESTORE
             </span>
             <p className="flex items-center gap-2 text-sm font-bold text-zinc-100">
-              <span>Board Election</span>
+              <span>CR &amp; Org Election</span>
               <span className="relative flex h-2 w-2">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
                 <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
@@ -57,8 +57,8 @@ export function ProjectMockup({ type }: ProjectMockupProps) {
             transition={{ duration: 3.5, repeat: Infinity, repeatDelay: 1.5, ease: 'easeInOut' }}
             className="pointer-events-none absolute inset-y-0 w-1/3 bg-gradient-to-r from-transparent via-sky-400/10 to-transparent"
           />
-          <span>Receipt: VOTE-E75BFA1B3E7C</span>
-          <span className="text-emerald-400">Verified ✓</span>
+          <span>SHA-256: VOTE-E75BFA1B3E</span>
+          <span className="text-emerald-400">Locked ✓</span>
         </div>
       </div>
     );
