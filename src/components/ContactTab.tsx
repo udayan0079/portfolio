@@ -1,9 +1,14 @@
 import { useState, type FormEvent } from 'react';
-import { CheckCircle2, ExternalLink, Map, MapPin, Send } from 'lucide-react';
+import { CheckCircle2, ExternalLink, MapPin, Send } from 'lucide-react';
 import { PROFILE } from '../data/portfolio';
 
+const EXACT_ADDRESS = 'Mirpur 2, Block H, Road 4, House 8, Dhaka 1216';
+const MAPS_EMBED_URL =
+  'https://maps.google.com/maps?q=House+8,+Road+4,+Block+H,+Mirpur+2,+Dhaka+1216,+Bangladesh&t=&z=17&ie=UTF8&iwloc=&output=embed';
+const MAPS_EXTERNAL_URL =
+  'https://www.google.com/maps/search/?api=1&query=House+8,+Road+4,+Block+H,+Mirpur+2,+Dhaka+1216,+Bangladesh';
+
 export function ContactTab() {
-  const [mapLoaded, setMapLoaded] = useState(false);
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [subject, setSubject] = useState('');
@@ -33,93 +38,39 @@ export function ContactTab() {
         </h2>
       </header>
 
-      {/* Lazy-Loaded Map Card matching reference */}
+      {/* Auto-Loaded Interactive Map for Mirpur 2, Block H, Road 4, House 8 */}
       <section className="mt-6 mb-8">
-        <div className="relative h-[250px] w-full overflow-hidden rounded-[16px] border border-[#383838] bg-[#16171a] sm:h-[360px]">
-          {mapLoaded ? (
+        <div className="overflow-hidden rounded-[16px] border border-[#383838] bg-[#16171a]">
+          <div className="h-[260px] w-full sm:h-[330px]">
             <iframe
-              title="Dhaka, Bangladesh Map"
-              src="https://www.openstreetmap.org/export/embed.html?bbox=90.33%2C23.72%2C90.47%2C23.87&layer=mapnik&marker=23.8103%2C90.4125"
+              title={EXACT_ADDRESS}
+              src={MAPS_EMBED_URL}
               className="h-full w-full border-0 [filter:grayscale(1)_invert(0.92)_contrast(0.92)]"
-              loading="lazy"
+              loading="eager"
+              referrerPolicy="no-referrer-when-downgrade"
             />
-          ) : (
-            <div className="relative flex h-full w-full flex-col items-center justify-center bg-[#18191c]">
-              {/* Stylized dark Dhaka map vector texture */}
-              <svg
-                viewBox="0 0 800 380"
-                className="pointer-events-none absolute inset-0 h-full w-full opacity-40"
-                aria-hidden="true"
-              >
-                <defs>
-                  <pattern id="dhaka-grid" width="60" height="60" patternUnits="userSpaceOnUse">
-                    <path d="M 60 0 L 0 0 0 60" fill="none" stroke="#2c2e33" strokeWidth="1" />
-                  </pattern>
-                </defs>
-                <rect width="800" height="380" fill="url(#dhaka-grid)" />
-                {/* Stylized roads & Buriganga river path */}
-                <path
-                  d="M0,310 Q180,260 340,320 T680,295 L800,325"
-                  fill="none"
-                  stroke="#273244"
-                  strokeWidth="16"
-                />
-                <path
-                  d="M120,0 C190,120 260,180 390,190 C520,200 620,120 710,0"
-                  fill="none"
-                  stroke="#2e3036"
-                  strokeWidth="3"
-                />
-                <path
-                  d="M60,210 C220,185 380,195 560,165 C660,148 740,175 800,190"
-                  fill="none"
-                  stroke="#2e3036"
-                  strokeWidth="2.5"
-                />
-                <path d="M390,20 L405,340" fill="none" stroke="#2e3036" strokeWidth="2.5" />
-                <text x="275" y="130" fill="#6b7280" fontSize="13" fontFamily="Manrope, sans-serif">
-                  Mirpur
-                </text>
-                <text x="455" y="140" fill="#6b7280" fontSize="13" fontFamily="Manrope, sans-serif">
-                  Gulshan
-                </text>
-                <text x="315" y="230" fill="#6b7280" fontSize="13" fontFamily="Manrope, sans-serif">
-                  Dhanmondi
-                </text>
-                <text x="380" y="265" fill="#7c828d" fontSize="15" fontWeight="600" fontFamily="Manrope, sans-serif">
-                  Dhaka
-                </text>
-              </svg>
+          </div>
 
-              {/* Center Gold Location Pin */}
-              <div className="relative z-10 flex h-12 w-12 items-center justify-center rounded-full border border-[#ffdb70]/40 bg-[#ffdb70]/15 text-[#ffdb70] shadow-[0_0_25px_rgba(255,219,112,0.2)]">
-                <MapPin className="h-6 w-6" />
-              </div>
-
-              <button
-                type="button"
-                onClick={() => setMapLoaded(true)}
-                className="relative z-10 mt-6 inline-flex items-center gap-2 rounded-full bg-[#ffdb70] px-5 py-2 text-xs font-semibold text-[#121212] shadow-lg transition-transform hover:scale-[1.02]"
-              >
-                <Map className="h-3.5 w-3.5" />
-                <span>Load interactive map</span>
-              </button>
+          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#383838] bg-[#1b1c20] px-4 py-3">
+            <div className="inline-flex items-center gap-2 text-xs font-medium text-[#fafafa] sm:text-[13px]">
+              <MapPin className="h-4 w-4 shrink-0 text-[#ffdb70]" />
+              <span>{EXACT_ADDRESS}</span>
             </div>
-          )}
 
-          <a
-            href="https://maps.google.com/?q=Dhaka,Bangladesh"
-            target="_blank"
-            rel="noreferrer"
-            className="absolute top-3.5 right-3.5 z-10 inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-[#1e1e1f]/90 px-3 py-1.5 text-xs font-medium text-[#fafafa] backdrop-blur-sm transition-colors hover:border-[#ffdb70]/50 hover:text-[#ffdb70]"
-          >
-            <span>Open in Google Maps</span>
-            <ExternalLink className="h-3 w-3" />
-          </a>
+            <a
+              href={MAPS_EXTERNAL_URL}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-full border border-[#383838] bg-[#25262b] px-3.5 py-1.5 text-xs font-medium text-[#ffdb70] transition-colors hover:border-[#ffdb70]/50"
+            >
+              <span>Open in Google Maps</span>
+              <ExternalLink className="h-3 w-3" />
+            </a>
+          </div>
         </div>
       </section>
 
-      {/* Contact Form matching reference */}
+      {/* Contact Form */}
       <section>
         <h3 className="text-lg font-bold text-[#fafafa] sm:text-2xl">Contact Form</h3>
 

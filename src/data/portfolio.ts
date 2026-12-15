@@ -37,7 +37,7 @@ export const PROFILE = {
   fullName: 'Md. Muhaiminur Rahman Udayan',
   shortName: 'Udayan',
   role: 'Junior Flutter Developer',
-  location: 'Dhaka, Bangladesh',
+  location: 'Mirpur 2, Dhaka, Bangladesh',
   timezoneLabel: 'UTC+06:00',
   phoneDisplay: '+880 1834-900891',
   phoneHref: 'tel:+8801834900891',
