@@ -1,53 +1,42 @@
 import { useEffect, useState } from 'react';
 import { MotionConfig } from 'framer-motion';
-import { About } from './components/About';
-import { Contact } from './components/Contact';
-import { Footer } from './components/Footer';
-import { Hero } from './components/Hero';
+import { AboutTab } from './components/AboutTab';
+import { ContactTab } from './components/ContactTab';
 import { Navbar } from './components/Navbar';
-import { Projects } from './components/Projects';
-
-const WATCHED_SECTIONS = ['home', 'projects', 'about', 'contact'] as const;
+import { PortfolioTab } from './components/PortfolioTab';
+import { ResumeTab } from './components/ResumeTab';
+import { Sidebar } from './components/Sidebar';
+import { NAV_TABS, PROFILE, type TabId } from './data/portfolio';
 
 export function App() {
-  const [activeSection, setActiveSection] = useState<string>('home');
+  const [activeTab, setActiveTab] = useState<TabId>('about');
 
   useEffect(() => {
-    const sections = WATCHED_SECTIONS.map((id) => document.getElementById(id)).filter(
-      (el): el is HTMLElement => el !== null,
-    );
+    const label = NAV_TABS.find((t) => t.id === activeTab)?.label ?? 'About';
+    document.title = `${label} — ${PROFILE.fullName}`;
+  }, [activeTab]);
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            setActiveSection(entry.target.id);
-          }
-        }
-      },
-      { rootMargin: '-35% 0px -50% 0px', threshold: 0.01 },
-    );
-
-    for (const sec of sections) observer.observe(sec);
-    return () => observer.disconnect();
-  }, []);
+  const handleTabChange = (tab: TabId) => {
+    setActiveTab(tab);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="min-h-screen bg-[#0a0a0c] text-zinc-100">
-        <Navbar activeSection={activeSection} />
+      <div className="min-h-screen bg-[#121212] text-[#fafafa]">
+        <main className="mx-auto mt-4 mb-[78px] flex max-w-[1280px] flex-col gap-4 px-3 sm:mt-[60px] sm:mb-[96px] sm:gap-[25px] sm:px-6 xl:mb-[60px] xl:flex-row xl:items-start xl:px-4">
+          <Sidebar />
 
-        <main>
-          <Hero />
-          <Projects />
-          <About />
-          <Contact />
+          <div className="vcard-panel relative min-w-0 flex-1 p-4 sm:p-[30px]">
+            <Navbar activeTab={activeTab} onSelect={handleTabChange} />
+
+            {activeTab === 'about' && <AboutTab />}
+            {activeTab === 'resume' && <ResumeTab />}
+            {activeTab === 'portfolio' && <PortfolioTab />}
+            {activeTab === 'contact' && <ContactTab />}
+          </div>
         </main>
-
-        <Footer />
       </div>
     </MotionConfig>
   );
 }
-
-export default App;

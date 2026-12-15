@@ -1,98 +1,36 @@
-import { useState } from 'react';
-import { ArrowUpRight, Github, Menu, X } from 'lucide-react';
-import { NAV_ITEMS, PROFILE } from '../data/portfolio';
+import { NAV_TABS, type TabId } from '../data/portfolio';
 
 interface NavbarProps {
-  activeSection: string;
+  activeTab: TabId;
+  onSelect: (tab: TabId) => void;
 }
 
-export function Navbar({ activeSection }: NavbarProps) {
-  const [mobileOpen, setMobileOpen] = useState(false);
-
+export function Navbar({ activeTab, onSelect }: NavbarProps) {
   return (
-    <header className="sticky top-0 z-50 border-b border-white/[0.06] bg-[#0a0a0c]/85 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-8">
-        <a
-          href="#home"
-          className="text-base font-bold tracking-tight text-zinc-100 transition-colors hover:text-white"
-        >
-          {PROFILE.brand}
-          <span className="text-blue-400">.</span>
-        </a>
-
-        <nav aria-label="Primary navigation" className="hidden items-center gap-7 md:flex">
-          {NAV_ITEMS.map((item) => {
-            const isActive = activeSection === item.id;
-            return (
-              <a
-                key={item.id}
-                href={`#${item.id}`}
-                className={`text-sm font-medium transition-colors ${
-                  isActive ? 'text-zinc-100' : 'text-zinc-400 hover:text-zinc-100'
+    <nav
+      aria-label="Primary sections"
+      className="fixed right-0 bottom-0 left-0 z-40 rounded-t-[12px] border border-[#383838] bg-[rgba(43,43,44,0.82)] shadow-[0_16px_30px_rgba(0,0,0,0.35)] backdrop-blur-md lg:absolute lg:top-0 lg:right-0 lg:bottom-auto lg:left-auto lg:rounded-none lg:rounded-tr-[20px] lg:rounded-bl-[20px] lg:border-t-0 lg:border-r-0 lg:bg-[rgba(43,43,44,0.75)] lg:px-5 lg:shadow-none"
+    >
+      <ul className="flex flex-wrap items-center justify-center gap-1 px-2.5 sm:gap-5 lg:gap-7">
+        {NAV_TABS.map((tab) => {
+          const isActive = activeTab === tab.id;
+          return (
+            <li key={tab.id}>
+              <button
+                type="button"
+                onClick={() => onSelect(tab.id)}
+                className={`px-2 py-4 text-[12px] font-medium transition-colors sm:text-sm lg:py-5 lg:text-[15px] ${
+                  isActive
+                    ? 'text-[#ffdb70]'
+                    : 'text-[#d6d6d6] hover:text-[#d6d6d6]/70 focus-visible:text-[#d6d6d6]/70'
                 }`}
               >
-                {item.label}
-              </a>
-            );
-          })}
-        </nav>
-
-        <div className="hidden items-center gap-3 md:flex">
-          <a
-            href={PROFILE.github}
-            target="_blank"
-            rel="noreferrer"
-            aria-label="GitHub"
-            className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/[0.08] text-zinc-400 transition-colors hover:border-white/20 hover:text-zinc-100"
-          >
-            <Github className="h-4 w-4" />
-          </a>
-          <a
-            href={PROFILE.resumePdfUrl}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center gap-1 rounded-lg border border-white/15 bg-white/[0.04] px-3.5 py-1.5 text-xs font-medium text-zinc-200 transition-colors hover:border-white/30 hover:bg-white/[0.08] hover:text-white"
-          >
-            <span>Resume</span>
-            <ArrowUpRight className="h-3.5 w-3.5" />
-          </a>
-        </div>
-
-        <button
-          type="button"
-          onClick={() => setMobileOpen((prev) => !prev)}
-          aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
-          className="flex h-9 w-9 items-center justify-center rounded-lg border border-white/10 text-zinc-300 md:hidden"
-        >
-          {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
-        </button>
-      </div>
-
-      {mobileOpen && (
-        <div className="border-t border-white/[0.06] bg-[#0a0a0c] px-5 py-4 md:hidden">
-          <div className="flex flex-col gap-3">
-            {NAV_ITEMS.map((item) => (
-              <a
-                key={item.id}
-                href={`#${item.id}`}
-                onClick={() => setMobileOpen(false)}
-                className="text-sm font-medium text-zinc-300 hover:text-white"
-              >
-                {item.label}
-              </a>
-            ))}
-            <a
-              href={PROFILE.resumePdfUrl}
-              target="_blank"
-              rel="noreferrer"
-              className="mt-1 inline-flex w-fit items-center gap-1 text-sm font-medium text-blue-400"
-            >
-              <span>Resume</span>
-              <ArrowUpRight className="h-3.5 w-3.5" />
-            </a>
-          </div>
-        </div>
-      )}
-    </header>
+                {tab.label}
+              </button>
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
   );
 }
