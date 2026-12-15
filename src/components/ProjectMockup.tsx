@@ -318,7 +318,7 @@ export function ProjectMockup({ type, screenshots, onOpenGallery }: ProjectMocku
             </span>
             <span className="text-sm font-bold text-zinc-100">Udu&apos;s Chat</span>
           </div>
-          <span className="text-[10px] text-sky-300">E.164 · Firestore</span>
+          <span className="text-[10px] text-sky-300">Flutter · Firestore</span>
         </div>
 
         <div className="my-3 space-y-2 text-[11px]">
@@ -327,14 +327,14 @@ export function ProjectMockup({ type, screenshots, onOpenGallery }: ProjectMocku
             transition={{ duration: 3.6, repeat: Infinity, ease: 'easeInOut' }}
             className="w-4/5 rounded-xl rounded-tl-sm border border-white/[0.08] bg-[#111623] px-3 py-2 text-zinc-300"
           >
-            Voice note · 0:18 · Sent via Compose
+            Swipe right to reply · Emoji picker 😊
           </motion.div>
           <motion.div
             animate={{ y: [0, -1.5, 0] }}
             transition={{ duration: 3.6, delay: 0.5, repeat: Infinity, ease: 'easeInOut' }}
             className="ml-auto w-4/5 rounded-xl rounded-tr-sm border border-sky-400/25 bg-sky-400/10 px-3 py-2 text-zinc-100"
           >
-            Synced live with read receipts <span className="text-sky-300">✓✓</span>
+            Delivered &amp; Seen in real time <span className="text-sky-300">✓✓</span>
           </motion.div>
           <div className="flex w-fit items-center gap-1 rounded-full border border-white/[0.08] bg-[#111623] px-3 py-1.5">
             {[0, 1, 2].map((dot) => (
@@ -349,8 +349,8 @@ export function ProjectMockup({ type, screenshots, onOpenGallery }: ProjectMocku
         </div>
 
         <div className="flex items-center justify-between rounded-lg border border-white/[0.07] bg-[#06080d] px-3 py-2 text-[10px] text-zinc-400">
-          <span>24h Stories · Group Signaling</span>
-          <span className="text-emerald-400">Online</span>
+          <span>Unique User ID · Friends &amp; Groups</span>
+          <span className="text-emerald-400">v1.0.6 Live</span>
         </div>
       </div>
     );
