@@ -66,11 +66,12 @@ function ProjectCard({ project, index, total, onOpenGallery }: ProjectCardProps)
         {/* Top metallic sky hairline sheen */}
         <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-sky-400/45 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
 
-        {/* Left: Animated UI Mockup / Real App Screenshot Gallery */}
+        {/* Left: Animated UI Mockup / Thumbnail / Real App Screenshot Gallery */}
         <motion.div style={{ y: mockupY }} className="lg:col-span-5">
           <div className="h-full min-h-[225px] rounded-2xl border border-white/[0.08] bg-[#07090e] p-2.5 transition-all duration-300 group-hover:border-sky-400/25 group-hover:scale-[1.01]">
             <ProjectMockup
               type={project.mockupType}
+              thumbnail={project.thumbnail}
               screenshots={project.screenshots}
               onOpenGallery={
                 project.screenshots && onOpenGallery
@@ -268,7 +269,7 @@ export function Projects() {
               exit={{ scale: 0.94, opacity: 0 }}
               transition={{ duration: 0.2 }}
               onClick={(e) => e.stopPropagation()}
-              className="relative flex max-h-[92vh] w-full max-w-md flex-col items-center rounded-3xl border border-white/15 bg-[#0c1018] p-5 shadow-2xl"
+              className="relative flex max-h-[92vh] w-fit max-w-[92vw] md:max-w-3xl flex-col items-center rounded-3xl border border-white/15 bg-[#0c1018] p-5 shadow-2xl"
             >
               <div className="mb-3 flex w-full items-center justify-between">
                 <div>
@@ -305,7 +306,7 @@ export function Projects() {
                   <ChevronLeft className="h-4 w-4" />
                 </button>
 
-                <div className="max-h-[70vh] overflow-hidden rounded-2xl border border-white/15 bg-white">
+                <div className="max-h-[70vh] overflow-hidden rounded-2xl border border-white/15 bg-[#07090e]">
                   <img
                     src={gallery.shots[gallery.index].src}
                     alt={gallery.shots[gallery.index].label}

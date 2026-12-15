@@ -15,6 +15,7 @@ export interface ProjectItem {
   liveUrl?: string;
   releaseUrl?: string;
   releaseLabel?: string;
+  thumbnail?: string;
   screenshots?: ProjectScreenshot[];
   mockupType: 'smartvote' | 'craftybay' | 'expense' | 'uduchat' | 'bdmap' | 'weatherlog';
   highlights: string[];
@@ -235,6 +236,14 @@ export const PROJECTS: ProjectItem[] = [
     githubUrl: 'https://github.com/udayan0079/Udu-s-Chat',
     releaseUrl: 'https://github.com/udayan0079/Udu-s-Chat/raw/main/udus-chat.apk',
     releaseLabel: 'APK v1.0.6',
+    thumbnail: '/projects/uduchat/thumbnail.png',
+    screenshots: [
+      { src: '/projects/uduchat/thumbnail.png', label: 'Overview Showcase' },
+      { src: '/projects/uduchat/01_chats.png', label: 'Chats Home' },
+      { src: '/projects/uduchat/02_search.png', label: 'User Search' },
+      { src: '/projects/uduchat/03_friends.png', label: 'Friends & Requests' },
+      { src: '/projects/uduchat/04_group.png', label: 'Create Group' },
+    ],
     mockupType: 'uduchat',
     highlights: ['Unique User ID & friends', 'Swipe reply & edit/delete', 'Sending → Seen receipts'],
   },

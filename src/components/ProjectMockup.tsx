@@ -5,6 +5,7 @@ import type { ProjectItem, ProjectScreenshot } from '../data/portfolio';
 
 interface ProjectMockupProps {
   type: ProjectItem['mockupType'];
+  thumbnail?: string;
   screenshots?: ProjectScreenshot[];
   onOpenGallery?: (index: number) => void;
 }
@@ -142,9 +143,45 @@ function ScreenshotStage({
 }
 
 /**
- * Animated UI preview cards with real screenshot gallery support + continuous subtle live motion.
+ * Animated UI preview cards with thumbnail / real screenshot gallery support + continuous subtle live motion.
  */
-export function ProjectMockup({ type, screenshots, onOpenGallery }: ProjectMockupProps) {
+export function ProjectMockup({ type, thumbnail, screenshots, onOpenGallery }: ProjectMockupProps) {
+  if (thumbnail) {
+    return (
+      <div
+        onClick={() => onOpenGallery?.(0)}
+        role={onOpenGallery ? 'button' : undefined}
+        tabIndex={onOpenGallery ? 0 : undefined}
+        onKeyDown={(e) => {
+          if (onOpenGallery && (e.key === 'Enter' || e.key === ' ')) {
+            e.preventDefault();
+            onOpenGallery(0);
+          }
+        }}
+        className="group/thumb relative flex h-full min-h-[255px] w-full cursor-pointer items-center justify-center overflow-hidden rounded-xl border border-white/10 bg-[#07090e]"
+      >
+        <img
+          src={thumbnail}
+          alt="Project showcase thumbnail"
+          className="h-full w-full object-cover transition-transform duration-500 group-hover/thumb:scale-[1.03]"
+        />
+        {onOpenGallery && (
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              onOpenGallery(0);
+            }}
+            aria-label="Expand project showcase"
+            className="absolute top-2.5 right-2.5 inline-flex items-center gap-1 rounded-md border border-white/20 bg-[#07090e]/80 px-2.5 py-1 font-mono text-[10px] text-zinc-200 backdrop-blur-md transition-colors hover:border-sky-400/50 hover:text-sky-300"
+          >
+            <Expand className="h-2.5 w-2.5" />
+            <span>Gallery</span>
+          </button>
+        )}
+      </div>
+    );
+  }
   if (screenshots && screenshots.length > 0) {
     return <ScreenshotStage screenshots={screenshots} onOpenGallery={onOpenGallery} />;
   }
