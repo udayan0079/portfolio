@@ -7,36 +7,27 @@ export interface ProjectItem {
   id: string;
   number: string;
   title: string;
-  category: 'flutter' | 'fullstack';
-  subtitle: string;
+  category: 'flutter' | 'web';
+  kindLabel: string;
+  featured: boolean;
   description: string;
   stack: string[];
   githubUrl: string;
   liveUrl?: string;
   releaseUrl?: string;
   releaseLabel?: string;
-  thumbnail?: string;
+  cover: string;
   screenshots?: ProjectScreenshot[];
-  mockupType: 'smartvote' | 'craftybay' | 'expense' | 'uduchat' | 'bdmap' | 'weatherlog';
-  highlights: string[];
-}
-
-export interface SkillGroup {
-  id: string;
-  title: string;
-  icon: 'code' | 'smartphone' | 'layers' | 'server' | 'database' | 'wrench';
-  items: string[];
 }
 
 export const PROFILE = {
-  brand: 'Udayan.',
+  brand: 'Udayan',
   fullName: 'Md. Muhaiminur Rahman Udayan',
   shortName: 'Udayan',
   role: 'Junior Flutter Developer',
-  headlineTop: 'FLUTTER &',
-  headlineBottom: 'MOBILE DEVELOPER',
+  headline: 'Building clean Flutter apps & practical web software.',
   heroBio:
-    'I build reliable cross-platform mobile and full-stack applications combining clean Flutter architectures, responsive interfaces, and scalable REST API & database integrations.',
+    'Computer Science undergraduate at BUBT focused on cross-platform Flutter development, Firebase real-time systems, REST API integration, and reliable local persistence.',
   location: 'Dhaka, Bangladesh',
   timezone: 'GMT+6',
   phoneDisplay: '+880 1834-900891',
@@ -47,107 +38,34 @@ export const PROFILE = {
   linkedin: 'https://www.linkedin.com/in/muhaiminur-udayan/',
   telegram: 'https://t.me/Udayan007',
   resumePdfUrl: '/Md_Muhaiminur_Rahman_Udayan_CV.pdf',
-  resumeDocxUrl: '/Md_Muhaiminur_Rahman_Udayan_CV.docx',
   avatarUrl: '/avatar.jpg',
 };
 
 export const NAV_ITEMS = [
-  { id: 'home', label: 'Home' },
-  { id: 'about', label: 'About' },
-  { id: 'skills', label: 'Skills' },
-  { id: 'education', label: 'Education' },
   { id: 'projects', label: 'Projects' },
+  { id: 'about', label: 'About' },
   { id: 'contact', label: 'Contact' },
 ] as const;
 
-export const ABOUT_CODE_LINES = [
-  'final developer = {',
-  '  "name": "Md. Muhaiminur Rahman Udayan",',
-  '  "role": "Junior Flutter Developer",',
-  '  "location": "Dhaka, Bangladesh",',
-  '  "education": "B.Sc. in CSE @ BUBT (2022–2026)",',
-  '  "focus": [',
-  '    "Cross-Platform Flutter & Dart",',
-  '    "Clean Architecture & Provider",',
-  '    "REST APIs & Local Persistence",',
-  '    "Full-Stack Mobile Integration",',
-  '  ],',
-  '  "status": "Open to Junior Flutter roles",',
-  '};',
-];
-
-export const ABOUT_TERMINAL_OUTPUT = [
-  '$ dart run about_me.dart',
-  '> Loading developer profile...',
-  '  Name      : Md. Muhaiminur Rahman Udayan',
-  '  Role      : Junior Flutter Developer',
-  '  Education : B.Sc. in CSE @ BUBT (2022–2026)',
-  '  Stack     : Flutter · Dart · Provider · REST APIs · SQLite · Firebase',
-  '  Status    : Ready to build clean, production-grade mobile apps.',
-];
-
-export const BENTO_CARDS = [
+export const STACK_GROUPS = [
   {
-    eyebrow: 'EDUCATION',
-    title: 'CSE @ BUBT',
-    description: 'B.Sc. in Computer Science & Engineering undergraduate (2022–2026).',
-    icon: 'graduation' as const,
+    label: 'Mobile & UI',
+    items: ['Flutter', 'Dart', 'Provider', 'ValueNotifier'],
   },
   {
-    eyebrow: 'SPECIALIZATION',
-    title: 'Flutter & Dart',
-    description: 'Clean Architecture, Provider state management, and responsive mobile UIs.',
-    icon: 'layers' as const,
+    label: 'Architecture',
+    items: ['Clean Architecture', 'Modular Layered Structure'],
   },
   {
-    eyebrow: 'BACKEND & DATA',
-    title: 'APIs & Storage',
-    description: 'REST integration, Firebase, SQLite, Hive, Node.js, and MongoDB.',
-    icon: 'cpu' as const,
+    label: 'Backend & Storage',
+    items: ['Firebase Auth', 'Cloud Firestore', 'REST APIs', 'SQLite (sqflite)', 'Hive', 'Shared Preferences'],
   },
   {
-    eyebrow: 'ENGINEERING FOCUS',
-    title: 'Scalable Solutions',
-    description: 'Modular folder structures, secure auth flows, and reliable UX.',
-    icon: 'rocket' as const,
-  },
-];
-
-export const SKILL_GROUPS: SkillGroup[] = [
-  {
-    id: 'languages',
-    title: 'Programming Languages',
-    icon: 'code',
-    items: ['Dart', 'Python (Basic)', 'JavaScript', 'Kotlin'],
+    label: 'Web & Languages',
+    items: ['Python (Basic)', 'JavaScript', 'Flask', 'Leaflet.js'],
   },
   {
-    id: 'frameworks',
-    title: 'Mobile & Frameworks',
-    icon: 'smartphone',
-    items: ['Flutter', 'Provider', 'ValueNotifier', 'Jetpack Compose'],
-  },
-  {
-    id: 'architecture',
-    title: 'Architecture & Patterns',
-    icon: 'layers',
-    items: ['Clean Architecture', 'Feature-First Modular', 'MVC / Layered Pattern'],
-  },
-  {
-    id: 'backend',
-    title: 'Backend & API Integration',
-    icon: 'server',
-    items: ['RESTful APIs', 'JSON Parsing', 'Node.js / Express', 'Flask'],
-  },
-  {
-    id: 'database',
-    title: 'Databases & Local Storage',
-    icon: 'database',
-    items: ['Firebase', 'SQLite (sqflite)', 'Hive', 'Shared Preferences', 'MongoDB'],
-  },
-  {
-    id: 'tools',
-    title: 'Tools & Platforms',
-    icon: 'wrench',
+    label: 'Tools',
     items: ['Git', 'GitHub', 'Android Studio', 'VS Code', 'Postman'],
   },
 ];
@@ -157,17 +75,6 @@ export const EDUCATION_INFO = {
   institution: 'Bangladesh University of Business and Technology (BUBT)',
   location: 'Dhaka, Bangladesh',
   period: '2022 – 2026',
-  status: 'Undergraduate',
-  summary:
-    'Focusing on Software Engineering, Data Structures & Algorithms, Object-Oriented Programming, Database Systems, and cross-platform Mobile & Web Application Development.',
-  coursework: [
-    'Data Structures & Algorithms',
-    'Database Management Systems (DBMS)',
-    'Software Engineering',
-    'Object-Oriented Programming',
-    'Mobile App Development',
-    'Computer Networks',
-  ],
   languages: [
     { name: 'Bangla', level: 'Native' },
     { name: 'English', level: 'Professional Working Proficiency' },
@@ -177,102 +84,100 @@ export const EDUCATION_INFO = {
 
 export const PROJECTS: ProjectItem[] = [
   {
-    id: 'smartvote',
-    number: '01',
-    title: 'SmartVote',
-    category: 'flutter',
-    subtitle: 'Real-Time Live Election & Voting App (v2.0.2)',
-    description:
-      'A Play-Store-ready real-time election platform built with Flutter, Firebase Auth (Google Sign-In & Gmail), and Cloud Firestore — featuring 6-character election codes, Employee/Student ID allowlists, dual transaction locks, SHA-256 receipts, and a 50-language guide.',
-    stack: ['Flutter', 'Dart', 'Provider', 'Firebase Auth', 'Cloud Firestore', 'Google Sign-In', 'SHA-256'],
-    githubUrl: 'https://github.com/udayan0079/online-voting-app',
-    releaseUrl: 'https://github.com/udayan0079/online-voting-app/blob/main/apk/README.md',
-    releaseLabel: 'APK v2.0.2',
-    screenshots: [
-      { src: '/projects/smartvote/04_live_voting.jpg', label: 'Live Voting' },
-      { src: '/projects/smartvote/02_join_code.jpg', label: 'Join Code' },
-      { src: '/projects/smartvote/03_create_allowlist.jpg', label: 'Allowlist' },
-      { src: '/projects/smartvote/05_voted.jpg', label: 'Voted' },
-      { src: '/projects/smartvote/01_signin.jpg', label: 'Sign In' },
-    ],
-    mockupType: 'smartvote',
-    highlights: ['6-char election code', 'Firestore transaction lock', 'SHA-256 audit ledger'],
-  },
-  {
-    id: 'craftybay',
-    number: '02',
-    title: 'CraftyBay E-Commerce',
-    category: 'flutter',
-    subtitle: 'Modular Flutter Shopping Platform',
-    description:
-      'A cross-platform Flutter e-commerce application built with layered app, data, and presentation architecture, a custom NetworkCaller HTTP service, 4-digit OTP authentication, wishlist, reviews, and a reactive cart.',
-    stack: ['Flutter', 'Dart', 'REST APIs', 'ValueNotifier', 'HTTP'],
-    githubUrl: 'https://github.com/udayan0079/E_commerce_app_By_Flutter',
-    mockupType: 'craftybay',
-    highlights: ['Custom NetworkCaller', 'Clipboard OTP autofill', 'Live API cart sync'],
-  },
-  {
-    id: 'expense-tracker',
-    number: '03',
-    title: 'Personal Expense Tracker',
-    category: 'flutter',
-    subtitle: 'Offline-First Finance Manager',
-    description:
-      'A personal income and expense tracker built with Flutter and SQLite (sqflite), featuring real-time balance summary cards, validated add/edit forms, category tracking, and full persistent CRUD operations.',
-    stack: ['Flutter', 'Dart', 'SQLite (sqflite)', 'Intl'],
-    githubUrl: 'https://github.com/udayan0079/expense-tracker',
-    mockupType: 'expense',
-    highlights: ['SQLite singleton storage', 'Dynamic balance totals', 'Full CRUD + filters'],
-  },
-  {
     id: 'udus-chat',
-    number: '04',
+    number: '01',
     title: "Udu's Chat",
     category: 'flutter',
-    subtitle: 'Real-Time Flutter Messaging App (v1.0.6)',
+    kindLabel: 'Flutter · Firebase · v1.0.6',
+    featured: true,
     description:
-      'A cross-platform Flutter messaging application powered by Firebase Auth (Google Sign-In & Gmail) and Cloud Firestore — featuring unique User ID search, friend requests, friends-only group chats, swipe-to-reply, edit/delete actions, emoji picker, and live delivery/seen statuses.',
-    stack: ['Flutter', 'Dart', 'Firebase Auth', 'Cloud Firestore', 'Google Sign-In', 'Intl'],
+      'Real-time cross-platform messaging app powered by Firebase Auth (Google Sign-In & Gmail) and Cloud Firestore. Supports unique User ID discovery, friend requests, friends-only group chats, swipe-to-reply, edit/delete actions, emoji picker, and live delivery/seen statuses.',
+    stack: ['Flutter', 'Dart', 'Firebase Auth', 'Cloud Firestore', 'Google Sign-In'],
     githubUrl: 'https://github.com/udayan0079/Udu-s-Chat',
     releaseUrl: 'https://github.com/udayan0079/Udu-s-Chat/raw/main/udus-chat.apk',
     releaseLabel: 'APK v1.0.6',
-    thumbnail: '/projects/uduchat/thumbnail.jpg',
+    cover: '/projects/uduchat/cover.jpg',
     screenshots: [
-      { src: '/projects/uduchat/thumbnail.jpg', label: "Udu's Chat Cover" },
       { src: '/projects/uduchat/01_chats.png', label: 'Chats Home' },
       { src: '/projects/uduchat/02_search.png', label: 'User Search' },
       { src: '/projects/uduchat/03_friends.png', label: 'Friends & Requests' },
       { src: '/projects/uduchat/04_group.png', label: 'Create Group' },
     ],
-    mockupType: 'uduchat',
-    highlights: ['Unique User ID & friends', 'Swipe reply & edit/delete', 'Sending → Seen receipts'],
+  },
+  {
+    id: 'smartvote',
+    number: '02',
+    title: 'SmartVote',
+    category: 'flutter',
+    kindLabel: 'Flutter · Firestore · v2.0.2',
+    featured: true,
+    description:
+      'Play-Store-ready election and live voting platform using Google Sign-In, verified Employee/Student IDs, 6-character election codes, and single/bulk voter allowlists. Dual Firestore transaction locks prevent duplicate votes alongside SHA-256 receipts and a 50-language guide.',
+    stack: ['Flutter', 'Dart', 'Provider', 'Firebase Auth', 'Cloud Firestore', 'SHA-256'],
+    githubUrl: 'https://github.com/udayan0079/online-voting-app',
+    releaseUrl: 'https://github.com/udayan0079/online-voting-app/blob/main/apk/README.md',
+    releaseLabel: 'APK v2.0.2',
+    cover: '/projects/smartvote/cover.jpg',
+    screenshots: [
+      { src: '/projects/smartvote/04_live_voting.jpg', label: 'Live Voting' },
+      { src: '/projects/smartvote/01_signin.jpg', label: 'Sign In' },
+      { src: '/projects/smartvote/02_join_code.jpg', label: 'Join by Code' },
+      { src: '/projects/smartvote/03_create_allowlist.jpg', label: 'Create & Allowlist' },
+      { src: '/projects/smartvote/05_voted.jpg', label: 'Voted Status' },
+    ],
   },
   {
     id: 'bangladesh-map',
-    number: '05',
+    number: '03',
     title: 'Bangladesh Map',
-    category: 'fullstack',
-    subtitle: 'Interactive GIS Routing Map',
+    category: 'web',
+    kindLabel: 'JavaScript · GIS · Leaflet.js',
+    featured: true,
     description:
-      'An interactive GIS web map covering all 64 districts and 460+ thanas across Bangladesh with inverse international border masking, OSRM turn-by-turn road routing, travel-time estimation, and instant search.',
-    stack: ['JavaScript', 'Leaflet.js', 'OSRM', 'Python'],
+      'Interactive GIS web map covering all 64 districts and 460+ thanas across Bangladesh with inverse international border masking, clean road layers, instant location search, and OSRM turn-by-turn road distance and travel-time calculation.',
+    stack: ['JavaScript', 'Leaflet.js', 'OSRM Routing', 'Python'],
     githubUrl: 'https://github.com/udayan0079/Bangladesh-Map',
     liveUrl: 'https://udayan0079.github.io/Bangladesh-Map/',
-    mockupType: 'bdmap',
-    highlights: ['64 districts & 460+ thanas', 'OSRM road routing', 'Inverse border mask'],
+    cover: '/projects/bdmap/cover.jpg',
+  },
+  {
+    id: 'craftybay',
+    number: '04',
+    title: 'CraftyBay E-Commerce',
+    category: 'flutter',
+    kindLabel: 'Flutter · REST API',
+    featured: false,
+    description:
+      'Modular Flutter e-commerce app structured into app, data, and presentation layers with a custom NetworkCaller service, 4-digit OTP verification, wishlist, reviews, and reactive cart.',
+    stack: ['Flutter', 'Dart', 'REST APIs', 'ValueNotifier'],
+    githubUrl: 'https://github.com/udayan0079/E_commerce_app_By_Flutter',
+    cover: '/projects/craftybay/cover.jpg',
+  },
+  {
+    id: 'expense-tracker',
+    number: '05',
+    title: 'Personal Expense Tracker',
+    category: 'flutter',
+    kindLabel: 'Flutter · SQLite',
+    featured: false,
+    description:
+      'Offline-first daily finance app built on a singleton SQLite (sqflite) database with dynamic income/expense/balance summaries, form validation, and full CRUD management.',
+    stack: ['Flutter', 'Dart', 'SQLite (sqflite)', 'Intl'],
+    githubUrl: 'https://github.com/udayan0079/expense-tracker',
+    cover: '/projects/expense/cover.jpg',
   },
   {
     id: 'weatherlog',
     number: '06',
     title: 'WeatherLog',
-    category: 'fullstack',
-    subtitle: 'Live Weather Station App',
+    category: 'web',
+    kindLabel: 'Python · Flask',
+    featured: false,
     description:
-      'A Flask web application that looks up live global weather metrics for any city via Open-Meteo Geocoding & Forecast APIs and renders a clean station report card with condition-aware animated SVG icons.',
-    stack: ['Python', 'Flask', 'JavaScript', 'CSS3', 'Open-Meteo API'],
+      'Live global weather lookup app powered by Flask and Open-Meteo Geocoding & Forecast APIs, displaying real-time atmospheric station reports and animated weather icons.',
+    stack: ['Python', 'Flask', 'JavaScript', 'Open-Meteo API'],
     githubUrl: 'https://github.com/udayan0079/weather-log',
     liveUrl: 'https://weather-log-lusa.onrender.com',
-    mockupType: 'weatherlog',
-    highlights: ['Live Open-Meteo data', 'Animated SVG icons', 'Zero-key city search'],
+    cover: '/projects/weatherlog/cover.jpg',
   },
 ];

@@ -2,19 +2,18 @@ import { useEffect, useState } from 'react';
 import { MotionConfig } from 'framer-motion';
 import { About } from './components/About';
 import { Contact } from './components/Contact';
-import { Education } from './components/Education';
 import { Footer } from './components/Footer';
 import { Hero } from './components/Hero';
 import { Navbar } from './components/Navbar';
 import { Projects } from './components/Projects';
-import { Skills } from './components/Skills';
-import { NAV_ITEMS } from './data/portfolio';
+
+const WATCHED_SECTIONS = ['home', 'projects', 'about', 'contact'] as const;
 
 export function App() {
   const [activeSection, setActiveSection] = useState<string>('home');
 
   useEffect(() => {
-    const sections = NAV_ITEMS.map((item) => document.getElementById(item.id)).filter(
+    const sections = WATCHED_SECTIONS.map((id) => document.getElementById(id)).filter(
       (el): el is HTMLElement => el !== null,
     );
 
@@ -26,7 +25,7 @@ export function App() {
           }
         }
       },
-      { rootMargin: '-40% 0px -45% 0px', threshold: 0.01 },
+      { rootMargin: '-35% 0px -50% 0px', threshold: 0.01 },
     );
 
     for (const sec of sections) observer.observe(sec);
@@ -35,18 +34,13 @@ export function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="relative min-h-screen bg-[#07090e] bg-arch-grid text-zinc-100">
-        {/* Subtle restrained sky ambient glow at the top */}
-        <div className="pointer-events-none fixed inset-x-0 top-0 h-[440px] bg-[radial-gradient(ellipse_60%_50%_at_50%_0%,rgba(56,189,248,0.08),transparent)]" />
-
+      <div className="min-h-screen bg-[#0a0a0c] text-zinc-100">
         <Navbar activeSection={activeSection} />
 
-        <main className="relative z-10">
+        <main>
           <Hero />
-          <About />
-          <Skills />
-          <Education />
           <Projects />
+          <About />
           <Contact />
         </main>
 

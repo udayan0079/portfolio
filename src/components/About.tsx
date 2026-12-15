@@ -1,184 +1,79 @@
-import { useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowRight, Check, Copy, Cpu, GraduationCap, Layers, Play, Rocket, Terminal } from 'lucide-react';
-import {
-  ABOUT_CODE_LINES,
-  ABOUT_TERMINAL_OUTPUT,
-  BENTO_CARDS,
-} from '../data/portfolio';
-import { SectionHeading } from './SectionHeading';
-
-const BENTO_ICONS = {
-  graduation: GraduationCap,
-  layers: Layers,
-  cpu: Cpu,
-  rocket: Rocket,
-};
+import { EDUCATION_INFO, STACK_GROUPS } from '../data/portfolio';
 
 export function About() {
-  const [copied, setCopied] = useState(false);
-  const [hasRun, setHasRun] = useState(false);
-
-  const handleCopy = async () => {
-    try {
-      await navigator.clipboard.writeText(ABOUT_CODE_LINES.join('\n'));
-      setCopied(true);
-      setTimeout(() => setCopied(false), 1800);
-    } catch {
-      setCopied(false);
-    }
-  };
-
   return (
-    <section id="about" className="relative px-5 py-20 sm:px-8 lg:py-28">
-      <div className="mx-auto max-w-6xl">
-        <SectionHeading eyebrow="About Me" titleTop="The Person" titleBottom="Behind It." />
+    <section id="about" className="border-t border-white/[0.06] px-5 py-20 sm:px-8 sm:py-24">
+      <div className="mx-auto grid max-w-6xl grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
+        {/* Left: About & Education */}
+        <div className="lg:col-span-6">
+          <h2 className="text-2xl font-bold tracking-tight text-zinc-100 sm:text-3xl">
+            About
+          </h2>
 
-        <motion.div
-          initial={{ opacity: 0, y: 28 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.15 }}
-          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
-          className="rounded-3xl border border-white/[0.08] bg-[#0c1018]/85 p-5 backdrop-blur-sm sm:p-8"
-        >
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-            {/* Left: Interactive Dart Code Editor Window */}
-            <div className="flex flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#080a0f] lg:col-span-7">
-              <div className="flex items-center justify-between border-b border-white/[0.08] bg-[#0f131d] px-4 py-3">
-                <div className="flex items-center gap-3">
-                  <div className="flex items-center gap-1.5">
-                    <span className="h-2.5 w-2.5 rounded-full bg-zinc-600" />
-                    <span className="h-2.5 w-2.5 rounded-full bg-zinc-500" />
-                    <span className="h-2.5 w-2.5 rounded-full bg-sky-400" />
-                  </div>
-                  <span className="rounded-md border border-sky-400/25 bg-sky-400/[0.08] px-2.5 py-0.5 font-mono text-xs text-sky-300">
-                    aboutMe.dart
-                  </span>
-                </div>
+          <div className="mt-5 space-y-4 text-sm leading-relaxed text-zinc-400 sm:text-[15px]">
+            <p>
+              I&apos;m a Computer Science &amp; Engineering student at{' '}
+              <span className="text-zinc-200">{EDUCATION_INFO.institution}</span> focusing on
+              cross-platform mobile development with Flutter and Dart.
+            </p>
+            <p>
+              I enjoy taking apps from initial architecture to signed release builds — working with
+              Clean Architecture, Provider state management, Cloud Firestore real-time sync, REST
+              APIs, and local SQLite persistence.
+            </p>
+          </div>
 
-                <div className="flex items-center gap-2">
-                  <button
-                    type="button"
-                    onClick={() => setHasRun((prev) => !prev)}
-                    className="inline-flex items-center gap-1.5 rounded-lg border border-sky-400/40 bg-sky-400 px-3 py-1 font-mono text-xs font-semibold text-slate-950 transition-all hover:bg-sky-300 active:scale-95"
-                  >
-                    <Play className="h-3 w-3 fill-current" />
-                    <span>{hasRun ? 'Hide Output' : 'Run'}</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={handleCopy}
-                    aria-label="Copy code snippet"
-                    className="flex h-7 w-7 items-center justify-center rounded-lg border border-white/10 bg-white/[0.04] text-zinc-400 transition-colors hover:border-sky-400/40 hover:text-sky-300"
-                  >
-                    {copied ? <Check className="h-3.5 w-3.5 text-sky-300" /> : <Copy className="h-3.5 w-3.5" />}
-                  </button>
-                </div>
-              </div>
+          <div className="mt-8 rounded-2xl border border-white/[0.08] bg-[#111216] p-5">
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <h3 className="text-sm font-semibold text-zinc-100">{EDUCATION_INFO.degree}</h3>
+              <span className="font-mono text-xs text-zinc-400">{EDUCATION_INFO.period}</span>
+            </div>
+            <p className="mt-1 text-sm text-zinc-400">
+              {EDUCATION_INFO.institution} · {EDUCATION_INFO.location}
+            </p>
 
-              <div className="overflow-x-auto p-4 font-mono text-xs leading-relaxed sm:p-5 sm:text-[13px]">
-                {ABOUT_CODE_LINES.map((line, idx) => (
-                  <div key={idx} className="flex gap-4">
-                    <span className="w-5 shrink-0 select-none text-right text-zinc-600">
-                      {idx + 1}
-                    </span>
-                    <span className="whitespace-pre text-zinc-300">
-                      {line.includes(':') ? (
-                        <>
-                          <span className="text-sky-300/90">{line.split(':')[0]}:</span>
-                          <span className="text-zinc-200">{line.slice(line.indexOf(':') + 1)}</span>
-                        </>
-                      ) : line.startsWith('final') ? (
-                        <>
-                          <span className="text-sky-400">final </span>
-                          <span className="text-zinc-100">{line.replace('final ', '')}</span>
-                        </>
-                      ) : (
-                        <span className="text-zinc-300">{line}</span>
+            <div className="mt-4 border-t border-white/[0.07] pt-4">
+              <span className="block font-mono text-[11px] uppercase tracking-wider text-zinc-500">
+                Languages
+              </span>
+              <p className="mt-1.5 text-xs text-zinc-300">
+                {EDUCATION_INFO.languages
+                  .map((l) => `${l.name} (${l.level})`)
+                  .join(' · ')}
+              </p>
+            </div>
+          </div>
+        </div>
+
+        {/* Right: Clean Typographic Tech Stack */}
+        <div className="lg:col-span-6">
+          <h2 className="text-2xl font-bold tracking-tight text-zinc-100 sm:text-3xl">
+            Technical Stack
+          </h2>
+
+          <div className="mt-5 divide-y divide-white/[0.07] border-t border-b border-white/[0.07]">
+            {STACK_GROUPS.map((group) => (
+              <div
+                key={group.label}
+                className="grid grid-cols-1 gap-2 py-4 sm:grid-cols-12 sm:items-baseline"
+              >
+                <span className="font-mono text-xs text-zinc-400 sm:col-span-4">
+                  {group.label}
+                </span>
+                <div className="flex flex-wrap gap-x-3 gap-y-1 text-sm text-zinc-200 sm:col-span-8">
+                  {group.items.map((item, idx) => (
+                    <span key={item}>
+                      {item}
+                      {idx < group.items.length - 1 && (
+                        <span className="ml-3 text-zinc-700">·</span>
                       )}
                     </span>
-                  </div>
-                ))}
+                  ))}
+                </div>
               </div>
-
-              <AnimatePresence>
-                {hasRun && (
-                  <motion.div
-                    initial={{ opacity: 0, height: 0 }}
-                    animate={{ opacity: 1, height: 'auto' }}
-                    exit={{ opacity: 0, height: 0 }}
-                    transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-                    className="overflow-hidden border-t border-sky-400/20 bg-[#0a0e16]"
-                  >
-                    <div className="px-4 py-3.5 font-mono text-xs">
-                      <div className="mb-2 flex items-center gap-2 text-sky-400">
-                        <Terminal className="h-3.5 w-3.5" />
-                        <span>Console Output</span>
-                      </div>
-                      <div className="space-y-1 text-zinc-300">
-                        {ABOUT_TERMINAL_OUTPUT.map((outLine, i) => (
-                          <motion.div
-                            key={i}
-                            initial={{ opacity: 0, x: -6 }}
-                            animate={{ opacity: 1, x: 0 }}
-                            transition={{ delay: i * 0.04, duration: 0.25 }}
-                            className={i === 0 ? 'text-sky-300/70' : 'text-zinc-200'}
-                          >
-                            {outLine}
-                          </motion.div>
-                        ))}
-                      </div>
-                    </div>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </div>
-
-            {/* Right: 2x2 Bento Info Cards */}
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-5">
-              {BENTO_CARDS.map((card, idx) => {
-                const Icon = BENTO_ICONS[card.icon];
-                return (
-                  <motion.div
-                    key={card.eyebrow}
-                    initial={{ opacity: 0, y: 18 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, amount: 0.2 }}
-                    transition={{ duration: 0.45, delay: idx * 0.07, ease: [0.22, 1, 0.36, 1] }}
-                    whileHover={{ y: -3 }}
-                    className="flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-[#111520]/80 p-5 transition-colors hover:border-sky-400/30"
-                  >
-                    <div className="mb-5 flex h-9 w-9 items-center justify-center rounded-xl border border-sky-400/20 bg-sky-400/10 text-sky-300">
-                      <Icon className="h-4 w-4" />
-                    </div>
-                    <div>
-                      <p className="font-mono text-[10px] font-medium uppercase tracking-[0.18em] text-zinc-400">
-                        {card.eyebrow}
-                      </p>
-                      <h3 className="mt-1 text-base font-bold text-zinc-100">{card.title}</h3>
-                      <p className="mt-1.5 text-xs leading-relaxed text-zinc-400">
-                        {card.description}
-                      </p>
-                    </div>
-                  </motion.div>
-                );
-              })}
-            </div>
+            ))}
           </div>
-
-          <div className="mt-6 flex flex-col items-start justify-between gap-4 border-t border-white/[0.08] pt-6 sm:flex-row sm:items-center">
-            <p className="text-sm font-medium text-zinc-300 sm:text-base">
-              Ready to build clean, reliable mobile &amp; web products. Let&apos;s make it happen.
-            </p>
-            <a
-              href="#contact"
-              className="group inline-flex shrink-0 items-center gap-2 rounded-xl border border-sky-400/30 bg-sky-400/10 px-4 py-2 font-mono text-xs font-medium text-sky-300 transition-all hover:bg-sky-400 hover:text-slate-950"
-            >
-              <span>Let&apos;s Talk</span>
-              <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5" />
-            </a>
-          </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );
