@@ -158,12 +158,12 @@ export function ProjectMockup({ type, thumbnail, screenshots, onOpenGallery }: P
             onOpenGallery(0);
           }
         }}
-        className="group/thumb relative flex aspect-[1200/760] w-full cursor-pointer items-center justify-center overflow-hidden rounded-xl border border-white/10 bg-[#07090e]"
+        className="group/thumb relative flex h-full min-h-[255px] w-full cursor-pointer items-center justify-center overflow-hidden rounded-xl border border-white/10 bg-[#07090e]"
       >
         <img
           src={thumbnail}
           alt="Project showcase thumbnail"
-          className="h-full w-full object-contain transition-transform duration-500 group-hover/thumb:scale-[1.02]"
+          className="h-full w-full object-cover object-center transition-transform duration-500 group-hover/thumb:scale-[1.03]"
         />
         {onOpenGallery && (
           <button

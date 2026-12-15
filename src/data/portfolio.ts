@@ -236,9 +236,9 @@ export const PROJECTS: ProjectItem[] = [
     githubUrl: 'https://github.com/udayan0079/Udu-s-Chat',
     releaseUrl: 'https://github.com/udayan0079/Udu-s-Chat/raw/main/udus-chat.apk',
     releaseLabel: 'APK v1.0.6',
-    thumbnail: '/projects/uduchat/thumbnail.png',
+    thumbnail: '/projects/uduchat/thumbnail.jpg',
     screenshots: [
-      { src: '/projects/uduchat/thumbnail.png', label: 'Overview Showcase' },
+      { src: '/projects/uduchat/thumbnail.jpg', label: "Udu's Chat Cover" },
       { src: '/projects/uduchat/01_chats.png', label: 'Chats Home' },
       { src: '/projects/uduchat/02_search.png', label: 'User Search' },
       { src: '/projects/uduchat/03_friends.png', label: 'Friends & Requests' },
