@@ -158,12 +158,12 @@ export function ProjectMockup({ type, thumbnail, screenshots, onOpenGallery }: P
             onOpenGallery(0);
           }
         }}
-        className="group/thumb relative flex h-full min-h-[255px] w-full cursor-pointer items-center justify-center overflow-hidden rounded-xl border border-white/10 bg-[#07090e]"
+        className="group/thumb relative flex aspect-[1200/760] w-full cursor-pointer items-center justify-center overflow-hidden rounded-xl border border-white/10 bg-[#07090e]"
       >
         <img
           src={thumbnail}
           alt="Project showcase thumbnail"
-          className="h-full w-full object-cover transition-transform duration-500 group-hover/thumb:scale-[1.03]"
+          className="h-full w-full object-contain transition-transform duration-500 group-hover/thumb:scale-[1.02]"
         />
         {onOpenGallery && (
           <button
@@ -173,7 +173,7 @@ export function ProjectMockup({ type, thumbnail, screenshots, onOpenGallery }: P
               onOpenGallery(0);
             }}
             aria-label="Expand project showcase"
-            className="absolute top-2.5 right-2.5 inline-flex items-center gap-1 rounded-md border border-white/20 bg-[#07090e]/80 px-2.5 py-1 font-mono text-[10px] text-zinc-200 backdrop-blur-md transition-colors hover:border-sky-400/50 hover:text-sky-300"
+            className="absolute right-2.5 bottom-2.5 inline-flex items-center gap-1 rounded-md border border-white/20 bg-[#07090e]/85 px-2.5 py-1 font-mono text-[10px] text-zinc-200 opacity-90 backdrop-blur-md transition-all hover:border-sky-400/50 hover:text-sky-300 md:opacity-0 md:group-hover/thumb:opacity-100"
           >
             <Expand className="h-2.5 w-2.5" />
             <span>Gallery</span>
